@@ -179,9 +179,21 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
   submit.disabled = true; submit.textContent = t("signingIn");
   try {
     const { data, error } = await db.auth.signInWithPassword({ email: ADMIN_EMAIL, password });
-    if (error || !data.user) throw new Error(t("notFound"));
-    const { data: roleData, error: roleError } = await db.from("user_roles").select("role").eq("user_id", data.user.id).maybeSingle();
-    if (roleError || !roleData || roleData.role !== "admin") { await db.auth.signOut(); throw new Error(t("noAdmin")); }
+    if (error || !data.user) {
+      console.error("Admin sign-in failed:", error?.message || "No user returned");
+      throw new Error(t("notFound"));
+    }
+    const { data: roleData, error: roleError } = await db.from("user_roles")
+      .select("role").eq("user_id", data.user.id).maybeSingle();
+    if (roleError) {
+      console.error("Admin role check failed:", roleError.message);
+      await db.auth.signOut();
+      throw new Error("Imeshindikana kuthibitisha ruhusa za admin. Tafadhali jaribu tena.");
+    }
+    if (!roleData || roleData.role !== "admin") {
+      await db.auth.signOut();
+      throw new Error(t("noAdmin"));
+    }
     adminSession = data.session; document.getElementById("adminPassword").value = "";
     closeModal("adminModal"); await openAdminDashboard();
   } catch (error) { showLoginError(error.message || t("notFound")); }
@@ -216,7 +228,29 @@ document.getElementById("cancelEditButton").addEventListener("click", resetProdu
 document.getElementById("adminLogout").addEventListener("click", async () => {
   await db.auth.signOut(); adminSession = null; closeModal("dashboardModal");
 });
-if (new URLSearchParams(window.location.search).get("admin") === "1") openModal("adminModal");
+const adminRequested = new URLSearchParams(window.location.search).get("admin") === "1";
+const isStoreAdminPath = /\\/Storeadmin(?:\\/index\\.html)?\\/?$/i.test(window.location.pathname);
+const ADMIN_ENTRY_URL = "https://shao3252.github.io/CM-iStore-Show/?admin=1";
+
+async function restoreAdminSession() {
+  const { data: sessionData } = await db.auth.getSession();
+  const session = sessionData?.session;
+  if (!session) return;
+  const { data: roleData, error } = await db.from("user_roles")
+    .select("role").eq("user_id", session.user.id).maybeSingle();
+  if (!error && roleData?.role === "admin") {
+    adminSession = session;
+    closeModal("adminModal");
+    await openAdminDashboard();
+  }
+}
+
+if (isStoreAdminPath && !adminRequested) {
+  window.location.replace(ADMIN_ENTRY_URL);
+} else if (adminRequested) {
+  openModal("adminModal");
+  restoreAdminSession().catch(error => console.error("Admin session restore failed:", error));
+}
 
 const resetForm = document.getElementById("passwordResetForm");
 const resetError = document.getElementById("passwordResetError");
