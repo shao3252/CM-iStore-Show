@@ -7,14 +7,14 @@ const translations = {
   sw: {
     announcement:"DUKA LA SIMU ZA KISASA ✦ TANZANIA",brandSub:"DUKA LA SIMU",navShop:"Simu zetu",navWhy:"Kwa nini sisi",navContact:"Mawasiliano",whatsappUs:"Wasiliana nasi",
     heroEyebrow:"SIMU UNAYOITAKA INAANZIA HAPA",heroTitle:"Chagua simu<br>inayoendana <em>na wewe.</em>",heroText:"Gundua simu mbalimbali, linganisha bei za mpya na used, kisha wasiliana nasi moja kwa moja kabla ya kununua.",explore:"Tazama simu",talkTeam:"Ongea nasi",heroNote:"Huduma nzuri · Bei wazi · Tanzania",collection:"MKUSANYIKO WETU",artCaption:"TEKNOLOJIA INAYOKUVUTIA",artSub:"Chaguo bora. Bei zilizo wazi.",
-    trust1:"Simu mpya na used",trust2:"Bei kwa TSh",trust3:"Huduma kupitia WhatsApp",trust4:"Msaada wa kuchagua simu",showroom:"DUKA LETU",catalogTitle:"Gundua <em>mkusanyiko.</em>",catalogText:"Tafuta chapa unayoipenda, angalia hali ya simu na uliza kuhusu upatikanaji.",phonesListed:"SIMU ZILIZOORODHESHWA",brandFilterLabel:"Chapa",searchPlaceholder:"Tafuta chapa au model...",allPhones:"Simu zote",new:"Mpya",used:"Used",allBrands:"Chapa zote",noPhones:"Hakuna simu iliyopatikana",trySearch:"Jaribu kutafuta jina jingine au badili kichujio.",priceNote:"Bei na upatikanaji vinaweza kubadilika. Tafadhali thibitisha nasi kabla ya kununua.",
+    trust1:"Simu mpya na used",trust2:"Bei kwa TSh",trust3:"Huduma kupitia WhatsApp",trust4:"Msaada wa kuchagua simu",showroom:"DUKA LETU",catalogTitle:"Gundua <em>mkusanyiko.</em>",catalogText:"Tafuta chapa unayoipenda, angalia hali ya simu na uliza kuhusu upatikanaji.",phonesListed:"SIMU ZILIZOORODHESHWA",searchPlaceholder:"Tafuta chapa au model...",allPhones:"Simu zote",new:"Mpya",used:"Used",allBrands:"Chapa zote",noPhones:"Hakuna simu iliyopatikana",trySearch:"Jaribu kutafuta jina jingine au badili kichujio.",priceNote:"Bei na upatikanaji vinaweza kubadilika. Tafadhali thibitisha nasi kabla ya kununua.",
     needHelp:"UNAHITAJI MSAADA?",contactTitle:"Tukusaidie kupata <em>simu yako.</em>",contactText:"Uliza kuhusu stock, bei za sasa, hali ya simu au model ambayo hujaiona kwenye orodha.",chatWhatsapp:"Tuandikie WhatsApp",rights:"Haki zote zimehifadhiwa.",storeManagement:"USIMAMIZI WA DUKA",adminAccess:"Ingia <em>msimamizi.</em>",adminIntro:"Ingia ili kusimamia orodha ya simu.",username:"Jina la mtumiaji",password:"Nenosiri",continue:"Endelea kwenye dashibodi →",forgot:"Umesahau nenosiri?",secureNote:"Ni akaunti zilizoidhinishwa pekee zinazoweza kusimamia bidhaa.",catalogManager:"Simamia <em>orodha ya simu.</em>",managerIntro:"Mabadiliko yanahifadhiwa Supabase.",brand:"Chapa ya simu",model:"Model ya simu",condition:"Hali ya simu",imageUrl:"Kiungo cha picha",newPrice:"Bei mpya (TSh)",usedPrice:"Bei used (TSh)",availability:"Upatikanaji",details:"Maelezo mafupi",savePhone:"Hifadhi simu kwenye duka +",addPhoneTitle:"Ongeza simu",editingProduct:"Unahariri:",updatePhone:"Hifadhi mabadiliko",edit:"Hariri",updated:"Maelezo ya simu yamebadilishwa.",signOut:"Toka kwenye akaunti",
     askWhatsapp:"Uliza WhatsApp ↗",newPriceShort:"Bei mpya",usedPriceShort:"Bei used",notListed:"Haijawekwa",inStock:"Ipo",outStock:"Imeisha",catalogueOnly:"Orodha tu",newUsed:"Mpya na Used",specAsk:"Uliza maelezo kamili",deleteConfirm:"Una uhakika unataka kuondoa simu hii?",deleteFailed:"Imeshindikana kufuta. Jaribu tena.",loading:"Inapakia orodha ya simu…",loadFailed:"Orodha haijafunguka. Onyesha upya ukurasa au wasiliana nasi.",notFound:"Jina la mtumiaji au nenosiri si sahihi.",noAdmin:"Akaunti hii haina ruhusa ya msimamizi.",signingIn:"Inaingia…",passwordResetSent:"Maelekezo ya kubadili nenosiri yametumwa kwenye barua pepe ya msimamizi.",passwordResetFailed:"Imeshindikana kutuma barua pepe ya kurejesha nenosiri.",saved:"Simu imehifadhiwa.",saveFailed:"Imeshindikana kuhifadhi simu: ",delete:"Futa",noProducts:"Bado hakuna simu zilizoongezwa.",resetTitle:"Weka <em>nenosiri jipya.</em>",resetIntro:"Chagua nenosiri jipya la akaunti yako ya msimamizi.",newPassword:"Nenosiri jipya",confirmPassword:"Rudia nenosiri jipya",savePassword:"Hifadhi nenosiri jipya",resetHint:"Baada ya kuhifadhi, utaombwa kuingia tena.",passwordMismatch:"Nenosiri ulizoandika hazifanani.",passwordShort:"Nenosiri liwe na angalau herufi 8.",passwordUpdated:"Nenosiri limebadilishwa. Ingia tena kwa nenosiri lako jipya.",passwordUpdateFailed:"Imeshindikana kubadili nenosiri. Kiungo kinaweza kuwa kimeisha muda wake. Omba kiungo kipya."
   },
   en: {
     announcement:"PREMIUM SMARTPHONE SHOWROOM ✦ TANZANIA",brandSub:"PHONE SHOWROOM",navShop:"Shop phones",navWhy:"Why choose us",navContact:"Contact",whatsappUs:"WhatsApp us",
     heroEyebrow:"YOUR NEXT PHONE STARTS HERE",heroTitle:"Find the phone<br>that <em>fits your life.</em>",heroText:"Explore smartphones, compare new and used prices, then contact us directly before you buy.",explore:"Explore phones",talkTeam:"Talk to our team",heroNote:"Great service · Clear prices · Tanzania",collection:"OUR COLLECTION",artCaption:"TECHNOLOGY THAT INSPIRES",artSub:"Great choices. Clear prices.",
-    trust1:"New and used phones",trust2:"Prices in TSh",trust3:"Direct WhatsApp support",trust4:"Help choosing your phone",showroom:"THE SHOWROOM",catalogTitle:"Explore the <em>collection.</em>",catalogText:"Find your preferred brand, check phone condition and ask about availability.",phonesListed:"PHONES LISTED",brandFilterLabel:"Brand",searchPlaceholder:"Search brand or model...",allPhones:"All phones",new:"New",used:"Used",allBrands:"All brands",noPhones:"No phones found",trySearch:"Try another search or choose a different filter.",priceNote:"Prices and availability may change. Please confirm with us before purchasing.",
+    trust1:"New and used phones",trust2:"Prices in TSh",trust3:"Direct WhatsApp support",trust4:"Help choosing your phone",showroom:"THE SHOWROOM",catalogTitle:"Explore the <em>collection.</em>",catalogText:"Find your preferred brand, check phone condition and ask about availability.",phonesListed:"PHONES LISTED",searchPlaceholder:"Search brand or model...",allPhones:"All phones",new:"New",used:"Used",allBrands:"All brands",noPhones:"No phones found",trySearch:"Try another search or choose a different filter.",priceNote:"Prices and availability may change. Please confirm with us before purchasing.",
     needHelp:"NEED A HAND?",contactTitle:"Let’s find your <em>next phone.</em>",contactText:"Ask about stock, current prices, condition or a model you cannot find in the list.",chatWhatsapp:"Chat on WhatsApp",rights:"All rights reserved.",storeManagement:"STORE MANAGEMENT",adminAccess:"Admin <em>access.</em>",adminIntro:"Sign in to manage the phone catalogue.",username:"Username",password:"Password",continue:"Continue to dashboard →",forgot:"Forgot password?",secureNote:"Only approved accounts can manage products.",catalogManager:"Manage the <em>phone catalogue.</em>",managerIntro:"Changes are saved to Supabase.",brand:"Phone brand",model:"Phone model",condition:"Phone condition",imageUrl:"Image URL",newPrice:"New price (TSh)",usedPrice:"Used price (TSh)",availability:"Availability",details:"Short details",savePhone:"Save phone to showroom +",addPhoneTitle:"Add a phone",editingProduct:"Editing:",updatePhone:"Save changes",edit:"Edit",updated:"Phone details updated.",signOut:"Sign out",
     askWhatsapp:"Ask on WhatsApp ↗",newPriceShort:"New price",usedPriceShort:"Used price",notListed:"Not listed",inStock:"In stock",outStock:"Out of stock",catalogueOnly:"Catalogue only",newUsed:"New & Used",specAsk:"Ask for full specifications",deleteConfirm:"Are you sure you want to remove this phone?",deleteFailed:"Delete failed. Please try again.",loading:"Loading showroom catalogue…",loadFailed:"Could not load the catalogue. Refresh or contact the store.",notFound:"Username or password is incorrect.",noAdmin:"This account does not have store administrator access.",signingIn:"Signing in…",passwordResetSent:"Password reset instructions have been sent to the admin email.",passwordResetFailed:"Could not send the recovery email. Try again later.",saved:"Phone saved.",saveFailed:"Could not save phone: ",delete:"Delete",noProducts:"No phones have been added yet.",resetTitle:"Set a <em>new password.</em>",resetIntro:"Choose a new password for your store administrator account.",newPassword:"New password",confirmPassword:"Confirm new password",savePassword:"Save new password",resetHint:"After saving, you will be asked to sign in again.",passwordMismatch:"The passwords do not match.",passwordShort:"Password must be at least 8 characters.",passwordUpdated:"Password changed. Sign in again with your new password.",passwordUpdateFailed:"Could not change password. The link may have expired. Request a new link."
   }
@@ -58,33 +58,12 @@ function waLink(product) {
   const message = encodeURIComponent((language === "sw" ? "Habari CM-iStore-Show, ninavutiwa na " : "Hello CM-iStore-Show, I am interested in ") + product.brand + " " + product.model + (language === "sw" ? ". Tafadhali thibitisha upatikanaji na bei ya sasa." : ". Please confirm availability and the latest price."));
   return "https://wa.me/" + BUSINESS_PHONE + "?text=" + message;
 }
-const imageLookupCache = new Map();
-async function findRealPhoneImage(product) {
-  const key = [product.brand, product.model].join(" ").trim();
-  if (imageLookupCache.has(key)) return imageLookupCache.get(key);
-  try {
-    const query = encodeURIComponent(key + " smartphone");
-    const url = "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=" + query + "&gsrnamespace=6&gsrlimit=15&prop=imageinfo&iiprop=url&iiurlwidth=700&format=json&origin=*";
-    const response = await fetch(url);
-    if (!response.ok) throw new Error("Image search unavailable");
-    const payload = await response.json();
-    const tokens = key.toLowerCase().split(/\s+/).filter(token => token.length > 2);
-    const matches = Object.values(payload.query?.pages || {}).map(page => {
-      const filename = (page.title || "").toLowerCase();
-      return { page, score: tokens.filter(token => filename.includes(token)).length };
-    }).filter(item => item.score >= Math.min(2, tokens.length)).sort((x,y) => y.score-x.score);
-    const image = matches[0]?.page?.imageinfo?.[0]?.thumburl || null;
-    imageLookupCache.set(key, image);
-    return image;
-  } catch (error) {
-    console.warn("Phone image lookup failed:", error);
-    imageLookupCache.set(key, null);
-    return null;
-  }
-}
-function updateCardImage(id, url) {
-  const image = Array.from(productGrid.querySelectorAll("[data-product-image]")).find(el => el.dataset.productImage === String(id));
-  if (image && url) image.src = url;
+function fallbackPhoneImage(product) {
+  const brand = String(product.brand || "").toLowerCase();
+  if (brand.includes("apple") || brand.includes("iphone")) return "https://mty.elnuevomundo.com/wp-content/uploads/2025/07/EL-Nuevo-Mundo-Monterrey-CELULARES-JUL-2025-824x1030.jpg";
+  if (brand.includes("samsung")) return "https://i.c97.org/ai/611286/aux-1726733283-1726501628-2091.jpg";
+  if (brand.includes("google") || brand.includes("pixel")) return "https://i.c97.org/ai/611286/aux-1726733283-1726501628-2091.jpg";
+  return "https://prolinkgadgets.co.ke/images/hero-mobile-product.png";
 }
 function refreshBrands() {
   const selected = brandFilter.value || "All";
@@ -107,8 +86,8 @@ function renderProducts() {
   document.getElementById("productCount").textContent = products.length;
   productGrid.innerHTML = filtered.map(product => {
     const newPrice = money(product.price_new), usedPrice = money(product.price_used);
-    const imageUrl = product.image_url || "";
-    const image = '<img data-product-image="' + escapeHTML(product.id) + '" src="' + escapeHTML(imageUrl) + '" alt="' + escapeHTML(product.brand + " " + product.model) + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="image-placeholder" style="display:none">' + escapeHTML(String(product.brand || "CM").slice(0, 2).toUpperCase()) + '</span>';
+    const imageUrl = product.image_url || fallbackPhoneImage(product);
+    const image = '<img src="' + escapeHTML(imageUrl) + '" alt="' + escapeHTML(product.brand + " " + product.model) + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="image-placeholder" style="display:none">' + escapeHTML(String(product.brand || "CM").slice(0, 2).toUpperCase()) + '</span>';
     const condition = product.condition === "both" ? t("newUsed") : product.condition === "new" ? t("new") : t("used");
     const stockLabel = product.stock_status === "available" ? t("inStock") : product.stock_status === "out_of_stock" ? t("outStock") : t("catalogueOnly");
     const stockClass = product.stock_status === "out_of_stock" ? "out" : "";
@@ -121,7 +100,6 @@ function renderProducts() {
       '<div class="card-actions"><a class="button" href="' + waLink(product) + '" target="_blank" rel="noopener">' + t("askWhatsapp") + '</a></div></div></article>';
   }).join("");
   emptyState.classList.toggle("hidden", filtered.length !== 0);
-  filtered.forEach(async product => { if (!product.image_url) { const url = await findRealPhoneImage(product); if (url) updateCardImage(product.id, url); } });
 }
 async function loadProducts() {
   productGrid.innerHTML = '<p class="security-note">' + t("loading") + '</p>';
