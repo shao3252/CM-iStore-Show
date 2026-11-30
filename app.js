@@ -229,7 +229,8 @@ document.getElementById("adminLogout").addEventListener("click", async () => {
   await db.auth.signOut(); adminSession = null; closeModal("dashboardModal");
 });
 const adminRequested = new URLSearchParams(window.location.search).get("admin") === "1";
-const isStoreAdminPath = /\\/Storeadmin(?:\\/index\\.html)?\\/?$/i.test(window.location.pathname);
+const normalizedPath = window.location.pathname.toLowerCase();
+const isStoreAdminPath = normalizedPath.includes("/storeadmin/") || normalizedPath.endsWith("/storeadmin");
 const ADMIN_ENTRY_URL = "https://shao3252.github.io/CM-iStore-Show/?admin=1";
 
 async function restoreAdminSession() {
