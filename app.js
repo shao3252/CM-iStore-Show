@@ -223,7 +223,7 @@ document.getElementById("dashboardClose").addEventListener("click", async () => 
 });
 
 // GitHub Pages serves this path through the dedicated Storeadmin/index.html route.
-if (window.location.pathname.toLowerCase().replace(/\\/$/, "") === "/storeadmin") {
+if (window.location.searchParams?.get("admin") === "1" || new URLSearchParams(window.location.search).get("admin") === "1") {
   openModal("adminModal");
 }
 
