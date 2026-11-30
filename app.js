@@ -87,7 +87,7 @@ function renderProducts() {
   productGrid.innerHTML = filtered.map(product => {
     const newPrice = money(product.price_new), usedPrice = money(product.price_used);
     const imageUrl = product.image_url || fallbackPhoneImage(product);
-    const image = '<img src="' + escapeHTML(imageUrl) + '" alt="' + escapeHTML(product.brand + " " + product.model) + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="image-placeholder" style="display:none">' + escapeHTML(String(product.brand || "CM").slice(0, 2).toUpperCase()) + '</span>';
+    const image = '<img src="' + escapeHTML(imageUrl) + '" alt="' + escapeHTML(product.brand + " " + product.model) + '" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'"><span class="image-placeholder" style="display:none">' + escapeHTML(String(product.brand || "CM").slice(0, 2).toUpperCase()) + '</span>';
     const condition = product.condition === "both" ? t("newUsed") : product.condition === "new" ? t("new") : t("used");
     const stockLabel = product.stock_status === "available" ? t("inStock") : product.stock_status === "out_of_stock" ? t("outStock") : t("catalogueOnly");
     const stockClass = product.stock_status === "out_of_stock" ? "out" : "";
