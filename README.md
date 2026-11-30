@@ -26,3 +26,8 @@ A premium smartphone showroom for Tanzania. Customers can browse phone models, s
 
 ## Files
 All files remain at the repository root: `index.html`, `style.css`, `app.js`, `README.md`.
+
+
+## Store administration
+
+Open the private store sign-in route at `/Storeadmin/`. The public header does not display an admin icon. Sign in with the approved username and the password for the matching Supabase Auth account. Product changes are saved to the Supabase `products` table and protected by Row Level Security; only users with the `admin` role can manage the catalogue. Password recovery is sent through Supabase Auth to the administrator email on file.
