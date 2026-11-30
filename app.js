@@ -1,4 +1,5 @@
 const BUSINESS_PHONE = "255799178372";
+const PRODUCTION_SITE_URL = "https://shao3252.github.io/CM-iStore-Show";
 const SUPABASE_URL = "https://ztavhrndhlkuanfmmgxe.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_sP4VyUqO0pj-EAW0s0fCnA_sQyPnyRL";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
@@ -9,14 +10,14 @@ const translations = {
     heroEyebrow:"SIMU UNAYOITAKA INAANZIA HAPA",heroTitle:"Chagua simu<br>inayoendana <em>na wewe.</em>",heroText:"Gundua simu mbalimbali, linganisha bei za mpya na used, kisha wasiliana nasi moja kwa moja kabla ya kununua.",explore:"Tazama simu",talkTeam:"Ongea nasi",heroNote:"Huduma nzuri · Bei wazi · Tanzania",collection:"MKUSANYIKO WETU",artCaption:"TEKNOLOJIA INAYOKUVUTIA",artSub:"Chaguo bora. Bei zilizo wazi.",
     trust1:"Simu mpya na used",trust2:"Bei kwa TSh",trust3:"Huduma kupitia WhatsApp",trust4:"Msaada wa kuchagua simu",showroom:"DUKA LETU",catalogTitle:"Gundua <em>mkusanyiko.</em>",catalogText:"Tafuta chapa unayoipenda, angalia hali ya simu na uliza kuhusu upatikanaji.",phonesListed:"SIMU ZILIZOORODHESHWA",searchPlaceholder:"Tafuta chapa au model...",allPhones:"Simu zote",new:"Mpya",used:"Used",allBrands:"Chapa zote",noPhones:"Hakuna simu iliyopatikana",trySearch:"Jaribu kutafuta jina jingine au badili kichujio.",priceNote:"Bei na upatikanaji vinaweza kubadilika. Tafadhali thibitisha nasi kabla ya kununua.",
     needHelp:"UNAHITAJI MSAADA?",contactTitle:"Tukusaidie kupata <em>simu yako.</em>",contactText:"Uliza kuhusu stock, bei za sasa, hali ya simu au model ambayo hujaiona kwenye orodha.",chatWhatsapp:"Tuandikie WhatsApp",rights:"Haki zote zimehifadhiwa.",storeManagement:"USIMAMIZI WA DUKA",adminAccess:"Ingia <em>msimamizi.</em>",adminIntro:"Ingia ili kusimamia orodha ya simu.",username:"Jina la mtumiaji",password:"Nenosiri",continue:"Endelea kwenye dashibodi →",forgot:"Umesahau nenosiri?",secureNote:"Ni akaunti zilizoidhinishwa pekee zinazoweza kusimamia bidhaa.",catalogManager:"Simamia <em>orodha ya simu.</em>",managerIntro:"Mabadiliko yanahifadhiwa Supabase.",brand:"Chapa ya simu",model:"Model ya simu",condition:"Hali ya simu",imageUrl:"Kiungo cha picha",newPrice:"Bei mpya (TSh)",usedPrice:"Bei used (TSh)",availability:"Upatikanaji",details:"Maelezo mafupi",savePhone:"Hifadhi simu kwenye duka +",signOut:"Toka kwenye akaunti",
-    askWhatsapp:"Uliza WhatsApp ↗",newPriceShort:"Bei mpya",usedPriceShort:"Bei used",notListed:"Haijawekwa",inStock:"Ipo",outStock:"Imeisha",catalogueOnly:"Orodha tu",newUsed:"Mpya na Used",specAsk:"Uliza maelezo kamili",deleteConfirm:"Una uhakika unataka kuondoa simu hii?",deleteFailed:"Imeshindikana kufuta. Jaribu tena.",loading:"Inapakia orodha ya simu…",loadFailed:"Orodha haijafunguka. Onyesha upya ukurasa au wasiliana nasi.",notFound:"Jina la mtumiaji au nenosiri si sahihi.",noAdmin:"Akaunti hii haina ruhusa ya msimamizi.",signingIn:"Inaingia…",passwordResetSent:"Maelekezo ya kubadili nenosiri yametumwa kwenye barua pepe ya msimamizi.",passwordResetFailed:"Imeshindikana kutuma barua pepe ya kurejesha nenosiri.",saved:"Simu imehifadhiwa.",saveFailed:"Imeshindikana kuhifadhi simu: ",delete:"Futa",noProducts:"Bado hakuna simu zilizoongezwa."
+    askWhatsapp:"Uliza WhatsApp ↗",newPriceShort:"Bei mpya",usedPriceShort:"Bei used",notListed:"Haijawekwa",inStock:"Ipo",outStock:"Imeisha",catalogueOnly:"Orodha tu",newUsed:"Mpya na Used",specAsk:"Uliza maelezo kamili",deleteConfirm:"Una uhakika unataka kuondoa simu hii?",deleteFailed:"Imeshindikana kufuta. Jaribu tena.",loading:"Inapakia orodha ya simu…",loadFailed:"Orodha haijafunguka. Onyesha upya ukurasa au wasiliana nasi.",notFound:"Jina la mtumiaji au nenosiri si sahihi.",noAdmin:"Akaunti hii haina ruhusa ya msimamizi.",signingIn:"Inaingia…",passwordResetSent:"Maelekezo ya kubadili nenosiri yametumwa kwenye barua pepe ya msimamizi.",passwordResetFailed:"Imeshindikana kutuma barua pepe ya kurejesha nenosiri.",saved:"Simu imehifadhiwa.",saveFailed:"Imeshindikana kuhifadhi simu: ",delete:"Futa",noProducts:"Bado hakuna simu zilizoongezwa.",resetTitle:"Weka <em>nenosiri jipya.</em>",resetIntro:"Chagua nenosiri jipya la akaunti yako ya msimamizi.",newPassword:"Nenosiri jipya",confirmPassword:"Rudia nenosiri jipya",savePassword:"Hifadhi nenosiri jipya",resetHint:"Baada ya kuhifadhi, utaombwa kuingia tena.",passwordMismatch:"Nenosiri ulizoandika hazifanani.",passwordShort:"Nenosiri liwe na angalau herufi 8.",passwordUpdated:"Nenosiri limebadilishwa. Ingia tena kwa nenosiri lako jipya.",passwordUpdateFailed:"Imeshindikana kubadili nenosiri. Kiungo kinaweza kuwa kimeisha muda wake. Omba kiungo kipya."
   },
   en: {
     announcement:"PREMIUM SMARTPHONE SHOWROOM ✦ TANZANIA",brandSub:"PHONE SHOWROOM",navShop:"Shop phones",navWhy:"Why choose us",navContact:"Contact",whatsappUs:"WhatsApp us",
     heroEyebrow:"YOUR NEXT PHONE STARTS HERE",heroTitle:"Find the phone<br>that <em>fits your life.</em>",heroText:"Explore smartphones, compare new and used prices, then contact us directly before you buy.",explore:"Explore phones",talkTeam:"Talk to our team",heroNote:"Great service · Clear prices · Tanzania",collection:"OUR COLLECTION",artCaption:"TECHNOLOGY THAT INSPIRES",artSub:"Great choices. Clear prices.",
     trust1:"New and used phones",trust2:"Prices in TSh",trust3:"Direct WhatsApp support",trust4:"Help choosing your phone",showroom:"THE SHOWROOM",catalogTitle:"Explore the <em>collection.</em>",catalogText:"Find your preferred brand, check phone condition and ask about availability.",phonesListed:"PHONES LISTED",searchPlaceholder:"Search brand or model...",allPhones:"All phones",new:"New",used:"Used",allBrands:"All brands",noPhones:"No phones found",trySearch:"Try another search or choose a different filter.",priceNote:"Prices and availability may change. Please confirm with us before purchasing.",
     needHelp:"NEED A HAND?",contactTitle:"Let’s find your <em>next phone.</em>",contactText:"Ask about stock, current prices, condition or a model you cannot find in the list.",chatWhatsapp:"Chat on WhatsApp",rights:"All rights reserved.",storeManagement:"STORE MANAGEMENT",adminAccess:"Admin <em>access.</em>",adminIntro:"Sign in to manage the phone catalogue.",username:"Username",password:"Password",continue:"Continue to dashboard →",forgot:"Forgot password?",secureNote:"Only approved accounts can manage products.",catalogManager:"Manage the <em>phone catalogue.</em>",managerIntro:"Changes are saved to Supabase.",brand:"Phone brand",model:"Phone model",condition:"Phone condition",imageUrl:"Image URL",newPrice:"New price (TSh)",usedPrice:"Used price (TSh)",availability:"Availability",details:"Short details",savePhone:"Save phone to showroom +",signOut:"Sign out",
-    askWhatsapp:"Ask on WhatsApp ↗",newPriceShort:"New price",usedPriceShort:"Used price",notListed:"Not listed",inStock:"In stock",outStock:"Out of stock",catalogueOnly:"Catalogue only",newUsed:"New & Used",specAsk:"Ask for full specifications",deleteConfirm:"Are you sure you want to remove this phone?",deleteFailed:"Delete failed. Please try again.",loading:"Loading showroom catalogue…",loadFailed:"Could not load the catalogue. Refresh or contact the store.",notFound:"Username or password is incorrect.",noAdmin:"This account does not have store administrator access.",signingIn:"Signing in…",passwordResetSent:"Password reset instructions have been sent to the admin email.",passwordResetFailed:"Could not send the recovery email. Try again later.",saved:"Phone saved.",saveFailed:"Could not save phone: ",delete:"Delete",noProducts:"No phones have been added yet."
+    askWhatsapp:"Ask on WhatsApp ↗",newPriceShort:"New price",usedPriceShort:"Used price",notListed:"Not listed",inStock:"In stock",outStock:"Out of stock",catalogueOnly:"Catalogue only",newUsed:"New & Used",specAsk:"Ask for full specifications",deleteConfirm:"Are you sure you want to remove this phone?",deleteFailed:"Delete failed. Please try again.",loading:"Loading showroom catalogue…",loadFailed:"Could not load the catalogue. Refresh or contact the store.",notFound:"Username or password is incorrect.",noAdmin:"This account does not have store administrator access.",signingIn:"Signing in…",passwordResetSent:"Password reset instructions have been sent to the admin email.",passwordResetFailed:"Could not send the recovery email. Try again later.",saved:"Phone saved.",saveFailed:"Could not save phone: ",delete:"Delete",noProducts:"No phones have been added yet.",resetTitle:"Set a <em>new password.</em>",resetIntro:"Choose a new password for your store administrator account.",newPassword:"New password",confirmPassword:"Confirm new password",savePassword:"Save new password",resetHint:"After saving, you will be asked to sign in again.",passwordMismatch:"The passwords do not match.",passwordShort:"Password must be at least 8 characters.",passwordUpdated:"Password changed. Sign in again with your new password.",passwordUpdateFailed:"Could not change password. The link may have expired. Request a new link."
   }
 };
 let language = localStorage.getItem("cmistore-language") || "sw";
@@ -169,7 +170,8 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
   finally { submit.disabled = false; submit.textContent = t("continue"); }
 });
 document.getElementById("forgotPassword").addEventListener("click", async () => {
-  const { error } = await db.auth.resetPasswordForEmail(ADMIN_EMAIL, { redirectTo: window.location.origin + "/Storeadmin/" });
+  const redirectBase = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") ? PRODUCTION_SITE_URL : window.location.origin;
+  const { error } = await db.auth.resetPasswordForEmail(ADMIN_EMAIL, { redirectTo: redirectBase + "/?reset=1" });
   showLoginError(error ? t("passwordResetFailed") : t("passwordResetSent"));
 });
 document.getElementById("productForm").addEventListener("submit", async event => {
@@ -195,5 +197,53 @@ document.getElementById("adminLogout").addEventListener("click", async () => {
   await db.auth.signOut(); adminSession = null; closeModal("dashboardModal");
 });
 if (new URLSearchParams(window.location.search).get("admin") === "1") openModal("adminModal");
+
+const resetForm = document.getElementById("passwordResetForm");
+const resetError = document.getElementById("passwordResetError");
+function showPasswordReset() {
+  openModal("passwordResetModal");
+  closeModal("adminModal");
+}
+function showResetError(message) {
+  resetError.textContent = message;
+  resetError.classList.remove("hidden");
+}
+db.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY" && session) {
+    setTimeout(showPasswordReset, 0);
+  }
+});
+if (new URLSearchParams(window.location.search).get("reset") === "1" ||
+    new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery") {
+  db.auth.getSession().then(({ data }) => {
+    if (data.session) showPasswordReset();
+    else showResetError(t("passwordUpdateFailed"));
+  });
+}
+resetForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  resetError.classList.add("hidden");
+  const password = document.getElementById("newAdminPassword").value;
+  const confirmation = document.getElementById("confirmAdminPassword").value;
+  if (password.length < 8) return showResetError(t("passwordShort"));
+  if (password !== confirmation) return showResetError(t("passwordMismatch"));
+  const submit = resetForm.querySelector('button[type="submit"]');
+  submit.disabled = true;
+  try {
+    const { error } = await db.auth.updateUser({ password });
+    if (error) throw error;
+    await db.auth.signOut({ scope: "global" });
+    history.replaceState(null, document.title, window.location.pathname);
+    closeModal("passwordResetModal");
+    openModal("adminModal");
+    alert(t("passwordUpdated"));
+  } catch (error) {
+    showResetError(t("passwordUpdateFailed"));
+    console.error("Password update failed:", error.message);
+  } finally {
+    submit.disabled = false;
+  }
+});
+
 applyLanguage();
 loadProducts();
