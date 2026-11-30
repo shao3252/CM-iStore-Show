@@ -1,5 +1,4 @@
 const BUSINESS_PHONE = "255799178372";
-const PRODUCTION_SITE_URL = "https://shao3252.github.io/CM-iStore-Show";
 const SUPABASE_URL = "https://ztavhrndhlkuanfmmgxe.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_sP4VyUqO0pj-EAW0s0fCnA_sQyPnyRL";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
@@ -170,8 +169,8 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
   finally { submit.disabled = false; submit.textContent = t("continue"); }
 });
 document.getElementById("forgotPassword").addEventListener("click", async () => {
-  const redirectBase = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") ? PRODUCTION_SITE_URL : window.location.origin;
-  const { error } = await db.auth.resetPasswordForEmail(ADMIN_EMAIL, { redirectTo: redirectBase + "/?reset=1" });
+  const redirectTo = window.location.origin + window.location.pathname.replace(/(?:Storeadmin\\/)?$/, "") + "?reset=1";
+  const { error } = await db.auth.resetPasswordForEmail(ADMIN_EMAIL, { redirectTo });
   showLoginError(error ? t("passwordResetFailed") : t("passwordResetSent"));
 });
 document.getElementById("productForm").addEventListener("submit", async event => {
