@@ -1,22 +1,28 @@
 # CM-iStore-Show
 
-A premium smartphone showroom for Tanzania. Customers can browse phones, see separate New and Used prices in TSh, and contact the seller directly on WhatsApp.
+A premium smartphone showroom for Tanzania. Customers can browse phone models, see separate New and Used prices when supplied, and contact the seller on WhatsApp.
 
-## Current setup
-- Brand: CM-iStore-Show
-- Business WhatsApp: +255 799 178 372
-- Currency: TSh (TZS)
-- Product categories: New, Used, or New & Used
-- Frontend: HTML, CSS and vanilla JavaScript
-- Root files: `index.html`, `style.css`, `app.js`, `README.md`
+## Connected backend
+- Supabase project: `CM-iStore-Show`
+- Project ref: `ztavhrndhlkuanfmmgxe`
+- Region: `eu-west-1`
+- Frontend reads the public catalogue from Supabase.
+- Row Level Security is enabled on catalogue and role tables.
+- Public visitors can read visible catalogue records; only authenticated store admins/staff can write catalogue records.
 
-## Product catalogue
-The catalogue starts empty so the site does not display imaginary stock or unverified prices. Each product supports brand, model, image URL, separate New and Used prices, stock status, and short specifications. At least one price must be entered.
+## Catalogue
+- iPhone model directory loaded first.
+- Entries initially use `catalogue` status with no prices or image unless supplied.
+- Catalogue entries are model references, not a claim that the phone is in stock.
+- Set stock status to `available` and enter verified New/Used prices only when actual stock and pricing are confirmed.
+- Currency: TZS.
+- Business WhatsApp: +255 799 178 372.
 
-## Admin and security
-The selected admin approach is username/password login plus database-controlled admin roles. The public static frontend does not enable admin sign-in yet. Connect a backend such as Supabase Auth and enforce admin permissions with database Row Level Security before enabling it.
+## Security and admin
+- Browser code contains only the Supabase publishable key.
+- Never place a service-role key, database password, or admin password in public JavaScript or GitHub.
+- The public catalogue is connected; secure admin sign-in and the shared product editor are not enabled yet.
+- Admin roles are stored in `public.user_roles`; assign the admin role only to the intended authenticated account.
 
-Never put admin passwords, service-role keys, or database secrets in public JavaScript. The current product manager preview stores changes only in the current browser's local storage; it does not publish shared products to other visitors.
-
-## Deploy
-GitHub Pages can host the static showroom preview. A backend is still required for shared catalogue management and secure admin accounts.
+## Files
+All files remain at the repository root: `index.html`, `style.css`, `app.js`, `README.md`.
