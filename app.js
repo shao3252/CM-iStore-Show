@@ -1,10 +1,11 @@
 const BUSINESS_PHONE = "255799178372";
-const STORAGE_KEY = "cm-istore-show-products-v1";
 
-// Starter catalogue is intentionally empty: add only phones you actually have and confirm their prices.
-const starterProducts = [];
+// Public Supabase credentials only. Never place a service-role key in browser code.
+const SUPABASE_URL = "https://ztavhrndhlkuanfmmgxe.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_sP4VyUqO0pj-EAW0s0fCnA_sQyPnyRL";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-let products = loadProducts();
+let products = [];
 let activeCondition = "All";
 
 const productGrid = document.getElementById("productGrid");
@@ -12,17 +13,6 @@ const searchInput = document.getElementById("searchInput");
 const brandFilter = document.getElementById("brandFilter");
 const emptyState = document.getElementById("emptyState");
 
-function loadProducts() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : starterProducts;
-  } catch {
-    return starterProducts;
-  }
-}
-function saveProducts() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
-}
 function money(value) {
   return value === null || value === undefined || value === "" ? null :
     new Intl.NumberFormat("en-TZ", { maximumFractionDigits: 0 }).format(Number(value));
@@ -47,34 +37,54 @@ function renderProducts() {
   const query = searchInput.value.trim().toLowerCase();
   const brand = brandFilter.value;
   const filtered = products.filter(product => {
-    const text = [product.brand, product.model, product.details].join(" ").toLowerCase();
-    const conditionMatch = activeCondition === "All" || product.condition === activeCondition || product.condition === "Both";
+    const text = [product.brand, product.model, product.description].join(" ").toLowerCase();
+    const conditionMatch = activeCondition === "All" ||
+      activeCondition === "New" && (product.condition === "new" || product.condition === "both") ||
+      activeCondition === "Used" && (product.condition === "used" || product.condition === "both");
     return text.includes(query) && conditionMatch && (brand === "All" || product.brand === brand);
   });
+
   document.getElementById("productCount").textContent = products.length;
   productGrid.innerHTML = filtered.map(product => {
-    const newPrice = money(product.newPrice);
-    const usedPrice = money(product.usedPrice);
-    const image = product.image ? '<img src="' + escapeHTML(product.image) + '" alt="' + escapeHTML(product.brand + " " + product.model) + '" loading="lazy" onerror="this.remove()">' :
-      '<span class="image-placeholder">' + escapeHTML(product.brand.slice(0, 2).toUpperCase()) + '</span>';
-    const condition = product.condition || (newPrice && usedPrice ? "New & Used" : newPrice ? "New" : "Used");
+    const newPrice = money(product.price_new);
+    const usedPrice = money(product.price_used);
+    const image = product.image_url
+      ? '<img src="' + escapeHTML(product.image_url) + '" alt="' + escapeHTML(product.brand + " " + product.model) + '" loading="lazy" onerror="this.remove()">'
+      : '<span class="image-placeholder">' + escapeHTML(product.brand.slice(0, 2).toUpperCase()) + '</span>';
+    const condition = product.condition === "both" ? "New & Used" : product.condition;
+    const stockLabel = product.stock_status === "available" ? "In Stock" :
+      product.stock_status === "out_of_stock" ? "Out of Stock" : "Catalogue Only";
+    const stockClass = product.stock_status === "out_of_stock" ? "out" : "";
     return '<article class="product-card"><div class="product-image">' + image +
-      '<span class="condition-tag">' + escapeHTML(condition.toUpperCase()) + '</span>' +
-      '<span class="stock-tag ' + (product.stock === "Out of Stock" ? "out" : "") + '">' + escapeHTML(product.stock || "In Stock") + '</span></div>' +
+      '<span class="condition-tag">' + escapeHTML(String(condition).toUpperCase()) + '</span>' +
+      '<span class="stock-tag ' + stockClass + '">' + stockLabel + '</span></div>' +
       '<div class="product-info"><div class="product-brand">' + escapeHTML(product.brand) + '</div><h3>' + escapeHTML(product.model) + '</h3>' +
-      '<div class="product-details">' + escapeHTML(product.details || "Ask us for full specifications") + '</div>' +
+      '<div class="product-details">' + escapeHTML(product.description || "Ask us for full specifications") + '</div>' +
       '<div class="price-list"><div class="price-row"><span>New price</span><strong class="' + (newPrice ? "" : "missing") + '">' + (newPrice ? "TSh " + newPrice : "Not listed") + '</strong></div>' +
       '<div class="price-row"><span>Used price</span><strong class="' + (usedPrice ? "" : "missing") + '">' + (usedPrice ? "TSh " + usedPrice : "Not listed") + '</strong></div></div>' +
       '<div class="card-actions"><a class="button" href="' + waLink(product) + '" target="_blank" rel="noopener">Ask on WhatsApp ↗</a></div></div></article>';
   }).join("");
   emptyState.classList.toggle("hidden", filtered.length !== 0);
 }
-function renderAdminList() {
-  const list = document.getElementById("adminList");
-  list.innerHTML = products.length ? products.map((p, index) =>
-    '<div class="admin-row"><span><b>' + escapeHTML(p.brand + " " + p.model) + '</b><br>New: ' + (money(p.newPrice) ? "TSh " + money(p.newPrice) : "—") + ' · Used: ' + (money(p.usedPrice) ? "TSh " + money(p.usedPrice) : "—") + '</span><button class="delete-product" data-delete="' + index + '">Remove</button></div>'
-  ).join("") : '<p class="security-note">No products added yet.</p>';
+async function loadProducts() {
+  productGrid.innerHTML = '<p class="security-note">Loading showroom catalogue…</p>';
+  const { data, error } = await db.from("products")
+    .select("id,brand,model,condition,price_new,price_used,currency,stock_status,description,image_url")
+    .eq("is_active", true)
+    .neq("stock_status", "hidden")
+    .order("brand", { ascending: true })
+    .order("model", { ascending: true });
+
+  if (error) {
+    productGrid.innerHTML = '<p class="security-note">Could not load the catalogue. Please refresh or contact the store.</p>';
+    console.error("Catalogue load failed:", error.message);
+    return;
+  }
+  products = data || [];
+  refreshBrands();
+  renderProducts();
 }
+
 function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
 function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 
@@ -90,49 +100,13 @@ document.getElementById("adminOpen").addEventListener("click", () => openModal("
 document.getElementById("adminClose").addEventListener("click", () => closeModal("adminModal"));
 document.getElementById("dashboardClose").addEventListener("click", () => closeModal("dashboardModal"));
 
-// Secure admin authentication is intentionally not faked in a public, browser-only site.
-// Connect Supabase/Firebase Auth and a database role before enabling admin access.
+// Admin authentication and write controls stay disabled until the secure Auth flow is added.
 document.getElementById("loginForm").addEventListener("submit", event => {
   event.preventDefault();
   const error = document.getElementById("loginError");
-  error.textContent = "Admin login is not connected yet. A secure database/auth setup is required before accounts can sign in.";
+  error.textContent = "Admin sign-in is being connected securely. The public catalogue is already connected.";
   error.classList.remove("hidden");
-});
-document.getElementById("productForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const newPrice = document.getElementById("pNew").value;
-  const usedPrice = document.getElementById("pUsed").value;
-  if (!newPrice && !usedPrice) {
-    alert("Enter at least one price: New or Used.");
-    return;
-  }
-  const brand = document.getElementById("pBrand").value.trim();
-  const model = document.getElementById("pModel").value.trim();
-  products.unshift({
-    brand, model,
-    image: document.getElementById("pImage").value.trim(),
-    newPrice: newPrice ? Number(newPrice) : null,
-    usedPrice: usedPrice ? Number(usedPrice) : null,
-    stock: document.getElementById("pStock").value,
-    details: document.getElementById("pDetails").value.trim(),
-    condition: newPrice && usedPrice ? "New & Used" : newPrice ? "New" : "Used"
-  });
-  saveProducts();
-  refreshBrands();
-  renderProducts();
-  renderAdminList();
-  event.target.reset();
-});
-document.getElementById("adminList").addEventListener("click", event => {
-  const button = event.target.closest("[data-delete]");
-  if (!button) return;
-  products.splice(Number(button.dataset.delete), 1);
-  saveProducts();
-  refreshBrands();
-  renderProducts();
-  renderAdminList();
 });
 document.getElementById("adminLogout").addEventListener("click", () => closeModal("dashboardModal"));
 
-refreshBrands();
-renderProducts();
+loadProducts();
