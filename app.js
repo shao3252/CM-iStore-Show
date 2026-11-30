@@ -96,17 +96,135 @@ document.querySelectorAll(".filter").forEach(button => button.addEventListener("
   renderProducts();
 }));
 document.getElementById("year").textContent = new Date().getFullYear();
-document.getElementById("adminOpen").addEventListener("click", () => openModal("adminModal"));
 document.getElementById("adminClose").addEventListener("click", () => closeModal("adminModal"));
 document.getElementById("dashboardClose").addEventListener("click", () => closeModal("dashboardModal"));
 
-// Admin authentication and write controls stay disabled until the secure Auth flow is added.
-document.getElementById("loginForm").addEventListener("submit", event => {
-  event.preventDefault();
+const ADMIN_USERNAME = "shaostore";
+const ADMIN_EMAIL = "shaolindown2007@gmail.com";
+let adminSession = null;
+
+function showLoginError(message) {
   const error = document.getElementById("loginError");
-  error.textContent = "Admin sign-in is being connected securely. The public catalogue is already connected.";
+  error.textContent = message;
   error.classList.remove("hidden");
+}
+async function loadAdminProducts() {
+  const list = document.getElementById("adminList");
+  list.innerHTML = '<p class="security-note">Loading products…</p>';
+  const { data, error } = await db.from("products")
+    .select("id,brand,model,condition,price_new,price_used,stock_status")
+    .order("created_at", { ascending: false });
+  if (error) {
+    list.innerHTML = '<p class="form-error">Could not load products. Check Admin permissions.</p>';
+    console.error(error);
+    return;
+  }
+  list.innerHTML = (data || []).map(item =>
+    '<div class="admin-row"><span><b>' + escapeHTML(item.brand) + ' ' + escapeHTML(item.model) +
+    '</b><br><small>' + escapeHTML(item.condition) + ' · ' + escapeHTML(item.stock_status) +
+    '</small></span><button class="delete-product" data-delete="' + escapeHTML(item.id) + '" type="button">Delete</button></div>'
+  ).join("") || '<p class="security-note">No products have been added yet.</p>';
+  list.querySelectorAll("[data-delete]").forEach(button => button.addEventListener("click", async () => {
+    if (!confirm("Delete this phone from the showroom?")) return;
+    const { error: deleteError } = await db.from("products").delete().eq("id", button.dataset.delete);
+    if (deleteError) return alert("Delete failed. Please try again.");
+    await loadAdminProducts();
+    await loadProducts();
+  }));
+}
+async function openAdminDashboard() {
+  openModal("dashboardModal");
+  await loadAdminProducts();
+}
+
+document.getElementById("loginForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const submit = event.currentTarget.querySelector('button[type="submit"]');
+  const username = document.getElementById("adminUsername").value.trim().toLowerCase();
+  const password = document.getElementById("adminPassword").value;
+  document.getElementById("loginError").classList.add("hidden");
+  if (username !== ADMIN_USERNAME) {
+    showLoginError("Username or password is incorrect.");
+    return;
+  }
+  submit.disabled = true;
+  submit.textContent = "Signing in…";
+  try {
+    const { data, error } = await db.auth.signInWithPassword({ email: ADMIN_EMAIL, password });
+    if (error || !data.user) throw new Error("Username or password is incorrect.");
+    const { data: roleData, error: roleError } = await db.from("user_roles")
+      .select("role").eq("user_id", data.user.id).maybeSingle();
+    if (roleError || !roleData || roleData.role !== "admin") {
+      await db.auth.signOut();
+      throw new Error("This account does not have store administrator access.");
+    }
+    adminSession = data.session;
+    document.getElementById("adminPassword").value = "";
+    closeModal("adminModal");
+    await openAdminDashboard();
+  } catch (error) {
+    showLoginError(error.message || "Could not sign in. Please try again.");
+  } finally {
+    submit.disabled = false;
+    submit.textContent = "Continue to dashboard →";
+  }
 });
-document.getElementById("adminLogout").addEventListener("click", () => closeModal("dashboardModal"));
+
+document.getElementById("forgotPassword").addEventListener("click", async () => {
+  const { error } = await db.auth.resetPasswordForEmail(ADMIN_EMAIL, {
+    redirectTo: window.location.origin + "/Storeadmin/"
+  });
+  if (error) showLoginError("Could not send the recovery email. Try again later.");
+  else showLoginError("Password reset instructions have been sent to the admin email.");
+});
+
+document.getElementById("productForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const submit = event.currentTarget.querySelector('button[type="submit"]');
+  submit.disabled = true;
+  const newPrice = document.getElementById("pNew").value;
+  const usedPrice = document.getElementById("pUsed").value;
+  const condition = document.getElementById("pCondition").value;
+  const stock = document.getElementById("pStock").value === "In Stock" ? "available" : "out_of_stock";
+  const product = {
+    brand: document.getElementById("pBrand").value.trim(),
+    model: document.getElementById("pModel").value.trim(),
+    condition,
+    price_new: newPrice === "" ? null : Number(newPrice),
+    price_used: usedPrice === "" ? null : Number(usedPrice),
+    stock_status: stock,
+    description: document.getElementById("pDetails").value.trim(),
+    image_url: document.getElementById("pImage").value.trim() || null,
+    is_active: true
+  };
+  try {
+    const { error } = await db.from("products").insert(product);
+    if (error) throw error;
+    event.currentTarget.reset();
+    await loadAdminProducts();
+    await loadProducts();
+  } catch (error) {
+    alert("Could not save phone: " + (error.message || "Please check the details."));
+    console.error(error);
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+document.getElementById("adminLogout").addEventListener("click", async () => {
+  await db.auth.signOut();
+  adminSession = null;
+  closeModal("dashboardModal");
+});
+document.getElementById("dashboardClose").addEventListener("click", async () => {
+  await db.auth.signOut();
+  adminSession = null;
+  closeModal("dashboardModal");
+});
+
+// GitHub Pages serves this path through the dedicated Storeadmin/index.html route.
+if (window.location.pathname.toLowerCase().replace(/\\/$/, "") === "/storeadmin") {
+  openModal("adminModal");
+}
 
 loadProducts();
