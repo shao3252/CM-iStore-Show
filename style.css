@@ -57,10 +57,17 @@
 .product-specs .spec-lines{margin:9px 0 0;color:#647269;font-size:10px;line-height:1.85;white-space:normal;overflow-wrap:anywhere}
 .product-specs .spec-lines br{content:"";display:block;margin-top:3px}
 
-/* Make the phone details control consistently visible */
-.product-specs{display:block!important;margin:12px 0 0;padding:0;border:0}
-.product-specs summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:9px 12px;border:1px solid #c9a783;border-radius:4px;background:#f7f1e8;color:#85552f;font-size:10px;font-weight:800;cursor:pointer;list-style:none}
+/* Phone details: return to a simple, understated control */
+.product-specs{margin-top:9px;padding-top:8px;border-top:1px solid #eee7db;color:#56665b;font-size:10px}
+.product-specs summary{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-weight:700;color:#a66a42;list-style:none;padding:3px 0}
 .product-specs summary::-webkit-details-marker{display:none}
-.product-specs summary:after{content:"＋";font-size:13px}
-.product-specs[open] summary:after{content:"−"}
-.product-specs .spec-lines{padding:10px 12px;margin-top:7px;border-left:2px solid #c9a783;background:#faf8f3;border-radius:3px}
+.product-specs summary:after{content:"⌄";font-size:14px;line-height:1;transition:transform .2s}
+.product-specs[open] summary:after{transform:rotate(180deg)}
+.product-specs .spec-lines{display:grid;gap:0;margin-top:10px;padding:0 10px;border-left:2px solid #d8b58f;background:#faf8f3}
+.product-specs .spec-line{display:grid;grid-template-columns:minmax(76px,38%) 1fr;gap:9px;padding:8px 0;border-bottom:1px solid #eee8de;line-height:1.55}
+.product-specs .spec-line:last-child{border-bottom:0}
+.product-specs .spec-label{font-weight:700;color:#52645a}
+.product-specs .spec-value{color:#68766d;overflow-wrap:anywhere}
+.product-specs .spec-line-single{display:block}
+.product-specs .spec-empty{margin:0;padding:8px 0;color:#78847b;line-height:1.6}
+@media(max-width:520px){.product-specs .spec-line{grid-template-columns:minmax(68px,36%) 1fr;gap:7px;padding:7px 0}.product-specs summary{font-size:10px}}
