@@ -72,6 +72,18 @@ function refreshBrands() {
     brands.map(brand => '<option value="' + escapeHTML(brand) + '">' + escapeHTML(brand) + '</option>').join("");
   brandFilter.value = brands.includes(selected) ? selected : "All";
 }
+function formatProductSpecs(description) {
+  const raw = String(description || "").trim();
+  if (!raw) return '<p class="spec-empty">' + (language === "sw" ? "Maelezo ya simu hii yataongezwa hivi karibuni." : "Specifications for this phone will be added soon.") + '</p>';
+  const lines = raw.includes("\n") ? raw.split(/\r?\n/) : raw.split(/\s+·\s+/);
+  return lines.map(line => {
+    const value = line.trim();
+    if (!value) return "";
+    const colon = value.indexOf(":");
+    if (colon > 0) return '<div class="spec-line"><span class="spec-label">' + escapeHTML(value.slice(0, colon)) + '</span><span class="spec-value">' + escapeHTML(value.slice(colon + 1).trim()) + '</span></div>';
+    return '<div class="spec-line spec-line-single">' + escapeHTML(value) + '</div>';
+  }).join("");
+}
 function renderProducts() {
   if (!productGrid) return;
   const query = searchInput.value.trim().toLowerCase();
@@ -93,7 +105,7 @@ function renderProducts() {
       : placeholder;
     return '<article class="product-card"><div class="product-image">' + image + '</div>' +
       '<div class="product-info"><div class="product-heading"><h3>' + escapeHTML(product.model) + '</h3><span class="product-brand">' + escapeHTML(product.brand) + '</span></div>' +
-      '<details class="product-specs"><summary>' + t("specAsk") + '</summary><div class="spec-lines">' + (product.description ? escapeHTML(product.description).replace(/\r?\n/g, "<br>") : (language === "sw" ? "Maelezo ya simu hii yataongezwa hivi karibuni." : "Specifications for this phone will be added soon.")) + '</div></details>' +
+      '<details class="product-specs"><summary><span>' + t("specAsk") + '</span></summary><div class="spec-lines">' + formatProductSpecs(product.description) + '</div></details>' +
       '<div class="price-list"><div class="price-row"><span>' + t("newPriceShort") + '</span><strong class="' + (newPrice ? "" : "missing") + '">' + (newPrice ? "TSh " + newPrice : t("notListed")) + '</strong></div>' +
       '<div class="price-row"><span>' + t("usedPriceShort") + '</span><strong class="' + (usedPrice ? "" : "missing") + '">' + (usedPrice ? "TSh " + usedPrice : t("notListed")) + '</strong></div>' +
       '</div>' +
