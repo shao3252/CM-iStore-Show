@@ -1,33 +1,37 @@
 # CM-iStore-Show
 
-A premium smartphone showroom for Tanzania. Customers can browse phone models, see separate New and Used prices when supplied, and contact the seller on WhatsApp.
+A smartphone showroom for Tanzania. Visitors can browse by brand, compare indicative New and Used prices, and contact the store through WhatsApp.
 
-## Connected backend
-- Supabase project: `CM-iStore-Show`
-- Project ref: `ztavhrndhlkuanfmmgxe`
-- Region: `eu-west-1`
-- Frontend reads the public catalogue from Supabase.
-- Row Level Security is enabled on catalogue and role tables.
-- Public visitors can read visible catalogue records; only authenticated store admins/staff can write catalogue records.
+## Live site
+- Public showroom: https://shao3252.github.io/CM-iStore-Show/
+- Admin sign-in: https://shao3252.github.io/CM-iStore-Show/Storeadmin/
+- Direct admin login: https://shao3252.github.io/CM-iStore-Show/?admin=1
+- WhatsApp: +255 799 178 372
 
 ## Catalogue
-- iPhone model directory loaded first.
-- Entries initially use `catalogue` status with no prices or image unless supplied.
-- Catalogue entries are model references, not a claim that the phone is in stock.
-- Set stock status to `available` and enter verified New/Used prices only when actual stock and pricing are confirmed.
-- Currency: TZS.
-- Business WhatsApp: +255 799 178 372.
+The Supabase catalogue includes Apple iPhone, Google Pixel, Samsung Galaxy and Sony Xperia models. Each product record supports:
+- Brand and model name
+- Separate New and Used price fields (TSh)
+- Product-specific image URL
+- Condition, description and stock status
 
-## Security and admin
-- Browser code contains only the Supabase publishable key.
-- Never place a service-role key, database password, or admin password in public JavaScript or GitHub.
-- The public catalogue is connected; secure admin sign-in and the shared product editor are not enabled yet.
-- Admin roles are stored in `public.user_roles`; assign the admin role only to the intended authenticated account.
+The public product cards use a square 1:1 image, model name, brand, New price, Used price and WhatsApp contact link. Products without a verified model image show a neutral placeholder rather than an unrelated phone picture.
+
+**Prices are indicative starting references, not a confirmation of the store's actual selling price or stock.** Verify them with the store and adjust through the Admin Panel. Every newly added model is set to `catalogue` until its stock is confirmed. Change the stock status to `available` only when the phone is physically available.
+
+## Admin
+Open `/Storeadmin/` or use the direct admin login link above. Sign in using the approved administrator username and the password for its Supabase Auth account.
+
+The dashboard supports adding, searching, editing and deleting products. The editor supports a preview of the product image URL, New and Used price changes, product description, condition and stock status. Product writes are protected by Supabase Row Level Security and the store admin role.
+
+Do not put an admin password, Supabase service-role key or database password in this public repository. The browser uses only the Supabase publishable key.
+
+## Backend
+- Supabase project ref: `ztavhrndhlkuanfmmgxe`
+- Region: `eu-west-1`
+- Products table: `public.products`
+- Admin role table: `public.user_roles`
+- Public visitors can read active catalogue products; store admins can manage them.
 
 ## Files
-All files remain at the repository root: `index.html`, `style.css`, `app.js`, `README.md`.
-
-
-## Store administration
-
-Open the private store sign-in route at `/Storeadmin/`. The public header does not display an admin icon. Sign in with the approved username and the password for the matching Supabase Auth account. Product changes are saved to the Supabase `products` table and protected by Row Level Security; only users with the `admin` role can manage the catalogue. Password recovery is sent through Supabase Auth to the administrator email on file.
+All app files are at the repository root: `index.html`, `style.css`, `app.js`, and `README.md`. The admin redirect page is `Storeadmin/index.html`.
