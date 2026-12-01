@@ -93,7 +93,7 @@ function renderProducts() {
       : placeholder;
     return '<article class="product-card"><div class="product-image">' + image + '</div>' +
       '<div class="product-info"><div class="product-heading"><h3>' + escapeHTML(product.model) + '</h3><span class="product-brand">' + escapeHTML(product.brand) + '</span></div>' +
-      (product.description ? '<details class="product-specs"><summary>' + t("specAsk") + '</summary><div class="spec-lines">' + escapeHTML(product.description).replace(/\\r?\\n/g, "<br>") + '</div></details>' : '') +
+      (product.description ? '<details class="product-specs"><summary>' + t("specAsk") + '</summary><div class="spec-lines">' + escapeHTML(product.description).replace(/\r?\n/g, "<br>") + '</div></details>' : '') +
       '<div class="price-list"><div class="price-row"><span>' + t("newPriceShort") + '</span><strong class="' + (newPrice ? "" : "missing") + '">' + (newPrice ? "TSh " + newPrice : t("notListed")) + '</strong></div>' +
       '<div class="price-row"><span>' + t("usedPriceShort") + '</span><strong class="' + (usedPrice ? "" : "missing") + '">' + (usedPrice ? "TSh " + usedPrice : t("notListed")) + '</strong></div>' +
       '</div>' +
