@@ -56,3 +56,11 @@
 .spec-entry-help{display:block;margin-top:7px;color:#7b887e;font-size:10px;line-height:1.5;font-weight:500}
 .product-specs .spec-lines{margin:9px 0 0;color:#647269;font-size:10px;line-height:1.85;white-space:normal;overflow-wrap:anywhere}
 .product-specs .spec-lines br{content:"";display:block;margin-top:3px}
+
+/* Make the phone details control consistently visible */
+.product-specs{display:block!important;margin:12px 0 0;padding:0;border:0}
+.product-specs summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:9px 12px;border:1px solid #c9a783;border-radius:4px;background:#f7f1e8;color:#85552f;font-size:10px;font-weight:800;cursor:pointer;list-style:none}
+.product-specs summary::-webkit-details-marker{display:none}
+.product-specs summary:after{content:"＋";font-size:13px}
+.product-specs[open] summary:after{content:"−"}
+.product-specs .spec-lines{padding:10px 12px;margin-top:7px;border-left:2px solid #c9a783;background:#faf8f3;border-radius:3px}
