@@ -101,7 +101,7 @@ function renderProducts() {
 }
 async function loadProducts() {
   productGrid.innerHTML = '<p class="security-note">' + t("loading") + '</p>';
-  const { data, error } = await db.from("products").select("id,brand,model,condition,price_new,price_used,price_dubai,currency,stock_status,description,image_url").eq("is_active", false).neq("stock_status", "hidden").order("brand", { ascending: true }).order("model", { ascending: true });
+  const { data, error } = await db.from("products").select("id,brand,model,condition,price_new,price_used,price_dubai,currency,stock_status,description,image_url").eq("is_active", true).neq("stock_status", "hidden").order("brand", { ascending: true }).order("model", { ascending: true });
   if (error) {
     productGrid.innerHTML = '<p class="security-note">' + t("loadFailed") + '</p>';
     console.error("Catalogue load failed:", error.message);
