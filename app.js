@@ -229,7 +229,7 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
   finally { submit.disabled = false; submit.textContent = t("continue"); }
 });
 document.getElementById("forgotPassword").addEventListener("click", async () => {
-  const redirectTo = window.location.origin + window.location.pathname.replace(/(?:Storeadmin\\/)?$/, "") + "?reset=1";
+  const redirectTo = "https://shao3252.github.io/CM-iStore-Show/?reset=1";
   const { error } = await db.auth.resetPasswordForEmail(ADMIN_EMAIL, { redirectTo });
   showLoginError(error ? t("passwordResetFailed") : t("passwordResetSent"));
 });
