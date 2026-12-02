@@ -22,8 +22,10 @@ const translations = {
 let language = localStorage.getItem("cmistore-language") || "sw";
 let products = [];
 let activeCondition = "All";
-const sharedProductId = new URLSearchParams(window.location.search).get("product");
-document.body.classList.toggle("shared-product-view", Boolean(sharedProductId));
+const pageParams = new URLSearchParams(window.location.search);
+const requestedProductCode = (pageParams.get("p") || "").trim().toUpperCase();
+let sharedProductId = pageParams.get("product");
+document.body.classList.toggle("shared-product-view", Boolean(sharedProductId || requestedProductCode));
 const productGrid = document.getElementById("productGrid");
 const searchInput = document.getElementById("searchInput");
 const brandFilter = document.getElementById("brandFilter");
@@ -59,6 +61,11 @@ function escapeHTML(value) {
 function waLink(product) {
   const message = encodeURIComponent((language === "sw" ? "Habari CM-iStore-Show, ninavutiwa na " : "Hello CM-iStore-Show, I am interested in ") + product.brand + " " + product.model + (language === "sw" ? ". Tafadhali thibitisha upatikanaji na bei ya sasa." : ". Please confirm availability and the latest price."));
   return "https://wa.me/" + BUSINESS_PHONE + "?text=" + message;
+}
+function productUrl(product) {
+  return product && product.short_code
+    ? "/?p=" + encodeURIComponent(String(product.short_code))
+    : "/?product=" + encodeURIComponent(String(product.id));
 }
 function fallbackPhoneImage(product) {
   const brand = String(product.brand || "").toLowerCase();
@@ -106,27 +113,31 @@ function renderProducts() {
     const image = imageUrl
       ? '<img src="' + escapeHTML(imageUrl) + '" alt="' + escapeHTML(product.brand + " " + product.model) + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.classList.remove(\'hidden\')"><div class="image-placeholder hidden"><span>' + escapeHTML(String(product.brand || "CM").slice(0,2).toUpperCase()) + '</span><small>' + t("noImageYet") + '</small></div>'
       : placeholder;
-    return '<article class="product-card"><div class="product-media"><a class="product-image product-open-link" href="/?product=' + encodeURIComponent(String(product.id)) + '" aria-label="' + escapeHTML(t("viewPhone") + " " + product.brand + " " + product.model) + '">' + image + '</a><button class="product-share-button" type="button" data-share-product="' + escapeHTML(String(product.id)) + '" aria-label="' + (language === "sw" ? "Shiriki bidhaa hii" : "Share this product") + '"><span aria-hidden="true">↗</span><span>' + (language === "sw" ? "Shiriki" : "Share") + '</span></button></div>' +
-      '<div class="product-info"><div class="product-heading"><h3><a class="product-title-link" href="/?product=' + encodeURIComponent(String(product.id)) + '">' + escapeHTML(product.model) + '</a></h3><span class="product-brand">' + escapeHTML(product.brand) + '</span></div>' +
+    return '<article class="product-card"><div class="product-media"><a class="product-image product-open-link" href="' + productUrl(product) + '" aria-label="' + escapeHTML(t("viewPhone") + " " + product.brand + " " + product.model) + '">' + image + '</a><button class="product-share-button" type="button" data-share-product="' + escapeHTML(String(product.id)) + '" aria-label="' + (language === "sw" ? "Shiriki bidhaa hii" : "Share this product") + '"><span aria-hidden="true">↗</span><span>' + (language === "sw" ? "Shiriki" : "Share") + '</span></button></div>' +
+      '<div class="product-info"><div class="product-heading"><h3><a class="product-title-link" href="' + productUrl(product) + '">' + escapeHTML(product.model) + '</a></h3><span class="product-brand">' + escapeHTML(product.brand) + '</span></div>' +
       '<details class="product-specs" ' + (sharedProductId ? "open" : "") + '><summary><span>' + t("specAsk") + '</span></summary><div class="spec-lines">' + formatProductSpecs(product.description) + '</div></details>' +
       '<div class="price-list"><div class="price-row"><span>' + t("newPriceShort") + '</span><strong class="' + (newPrice ? "" : "missing") + '">' + (newPrice ? "TSh " + newPrice : t("notListed")) + '</strong></div>' +
       '<div class="price-row"><span>' + t("usedPriceShort") + '</span><strong class="' + (usedPrice ? "" : "missing") + '">' + (usedPrice ? "TSh " + usedPrice : t("notListed")) + '</strong></div>' +
       (sharedProductId ? '<div class="price-row product-stock-row"><span>' + (language === "sw" ? "Upatikanaji" : "Availability") + '</span><strong>' + escapeHTML(product.stock_status === "available" ? t("inStock") : product.stock_status === "out_of_stock" ? t("outStock") : t("catalogueStatus")) + '</strong></div>' : "") +
       '</div>' +
-      '<div class="card-actions"><a class="button button-view" href="/?product=' + encodeURIComponent(String(product.id)) + '">' + t("viewPhone") + '</a><a class="button" href="' + waLink(product) + '" target="_blank" rel="noopener">' + t("contact") + ' ↗</a></div></div></article>';
+      '<div class="card-actions"><a class="button button-view" href="' + productUrl(product) + '">' + t("viewPhone") + '</a><a class="button" href="' + waLink(product) + '" target="_blank" rel="noopener">' + t("contact") + ' ↗</a></div></div></article>';
   }).join("");
   emptyState.classList.toggle("hidden", filtered.length !== 0);
 }
 async function loadProducts() {
   productGrid.innerHTML = '<p class="security-note">' + t("loading") + '</p>';
-  const { data, error } = await db.from("products").select("id,brand,model,condition,price_new,price_used,currency,stock_status,description,image_url").eq("is_active", true).neq("stock_status", "hidden").order("brand", { ascending: true }).order("model", { ascending: true });
+  const { data, error } = await db.from("products").select("id,short_code,brand,model,condition,price_new,price_used,currency,stock_status,description,image_url").eq("is_active", true).neq("stock_status", "hidden").order("brand", { ascending: true }).order("model", { ascending: true });
   if (error) {
     productGrid.innerHTML = '<p class="security-note">' + t("loadFailed") + '</p>';
     console.error("Catalogue load failed:", error.message);
     return;
   }
   products = data || [];
-  if (sharedProductId) {
+  if (requestedProductCode) {
+    const match = products.find(item => String(item.short_code || "").toUpperCase() === requestedProductCode);
+    sharedProductId = match ? String(match.id) : "__short_code_not_found__";
+  }
+  if (sharedProductId || requestedProductCode) {
     document.body.classList.add("shared-product-view");
     const sharedProduct = products.find(item => String(item.id) === String(sharedProductId));
     const catalog = document.getElementById("catalog");
@@ -145,7 +156,7 @@ function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 async function shareProduct(productId) {
   const product = products.find(item => String(item.id) === String(productId));
   if (!product) return;
-  const url = new URL("/?product=" + encodeURIComponent(String(product.id)), window.location.origin).href;
+  const url = new URL(productUrl(product), window.location.origin).href;
   const title = product.brand + " " + product.model + " | CM-iStore";
   const priceParts = [];
   const newPrice = money(product.price_new), usedPrice = money(product.price_used);
