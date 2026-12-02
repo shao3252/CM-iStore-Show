@@ -171,7 +171,7 @@ function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 async function shareProduct(productId) {
   const product = products.find(item => String(item.id) === String(productId));
   if (!product) return;
-  const url = new URL(productUrl(product), window.location.origin).href;
+  const url = "https://ztavhrndhlkuanfmmgxe.supabase.co/functions/v1/product-share?id=" + encodeURIComponent(String(product.id));
   const title = product.brand + " " + product.model + " | CM-iStore";
   const priceParts = [];
   const newPrice = displayBudget(product.price_new_min, product.price_new_max, product.price_new), usedPrice = displayBudget(product.price_used_min, product.price_used_max, product.price_used);
