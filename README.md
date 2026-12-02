@@ -1,37 +1,98 @@
-# CM-iStore-Show
+# CM-iStore-Show 📱
+### Your next smartphone starts here.
 
-A smartphone showroom for Tanzania. Visitors can browse by brand, compare indicative New and Used prices, and contact the store through WhatsApp.
+**CM-iStore-Show** is a smartphone catalogue built for shoppers in Tanzania. Explore phone models, compare indicative prices in Tanzanian shillings, view product specifications, and contact the store directly through WhatsApp.
 
-## Live site
-- Public showroom: https://shao3252.github.io/CM-iStore-Show/
-- Admin sign-in: https://shao3252.github.io/CM-iStore-Show/Storeadmin/
-- Direct admin login: https://shao3252.github.io/CM-iStore-Show/?admin=1
-- WhatsApp: +255 799 178 372
+<p align="center">
+  <a href="https://cmistore.co.tz/"><strong>🌐 Visit CM-iStore</strong></a>
+  &nbsp; • &nbsp;
+  <a href="https://wa.me/255799178372"><strong>💬 WhatsApp</strong></a>
+</p>
 
-## Catalogue
-The Supabase catalogue includes Apple iPhone, Google Pixel, Samsung Galaxy and Sony Xperia models. Each product record supports:
-- Brand and model name
-- Separate New and Used price fields (TSh)
-- Product-specific image URL
-- Condition, description and stock status
+---
 
-The public product cards use a square 1:1 image, model name, brand, New price (TSh), Used price (TSh), and WhatsApp contact link. Products without a verified model image show a neutral placeholder rather than an unrelated phone picture.
+## ✨ What you can do
 
-**Prices and availability may change. Confirm the latest details with the store before buying. Every newly added model is set to `catalogue` until its stock is confirmed. Change the stock status to `available` only when the phone is physically available.
+- **Explore the catalogue** — browse phones from different brands.
+- **Find a phone faster** — search by model and filter by brand or condition.
+- **Compare prices** — see listed New and Used prices in TSh where available.
+- **View phone details** — open a product page and expand the specifications when you want to read more.
+- **Contact the store** — ask questions or confirm availability through WhatsApp.
 
-## Admin
-Open `/Storeadmin/` or use the direct admin login link above. Sign in using the approved administrator username and the password for its Supabase Auth account.
+## 🏷️ Brands in the catalogue
 
-The dashboard supports adding, searching, editing and deleting products. The editor supports a preview of the product image URL, New and Used price changes, product description, condition and stock status. Product writes are protected by Supabase Row Level Security and the store admin role.
+- Apple iPhone
+- Samsung Galaxy
+- Google Pixel
+- Sony Xperia
 
-Do not put an admin password, Supabase service-role key or database password in this public repository. The browser uses only the Supabase publishable key.
+The catalogue can be expanded with more brands and models as product information becomes available.
 
-## Backend
-- Supabase project ref: `ztavhrndhlkuanfmmgxe`
-- Region: `eu-west-1`
-- Products table: `public.products`
-- Admin role table: `public.user_roles`
-- Public visitors can read active catalogue products; store admins can manage them.
+## 🛠️ Store administration
 
-## Files
-All app files are at the repository root: `index.html`, `style.css`, `app.js`, and `README.md`. The admin redirect page is `Storeadmin/index.html`.
+The protected admin area is used to manage catalogue listings. Depending on the administrator's permissions, it supports:
+
+- Adding, editing, searching and deleting product records
+- Updating product images and descriptions
+- Managing New and Used price information
+- Setting product condition and stock status
+- Previewing a product image before saving
+
+**Admin access:** open the store's admin sign-in page at [cmistore.co.tz/?admin=1](https://cmistore.co.tz/?admin=1).
+
+## 📊 Store analytics
+
+The admin dashboard includes a usage summary with:
+
+- Active sessions
+- Sessions recorded today and over the last 30 days
+- Page views
+- Most-viewed product listings
+- A seven-day session trend
+
+Analytics use a temporary session identifier. A session is **not necessarily one individual person**, and the figures should not be described as verified unique people.
+
+## 💻 Built with
+
+- HTML
+- CSS
+- JavaScript
+- Supabase — catalogue data, authentication and protected administration
+- Cloudflare / custom domain hosting
+
+## 📁 Project structure
+
+```text
+CM-iStore-Show/
+├── index.html
+├── style.css
+├── app.js
+├── README.md
+├── CNAME
+└── Storeadmin/
+    └── index.html
+```
+
+## 🔒 Security notes
+
+- Admin actions are protected through Supabase authentication, roles and database policies.
+- Never commit passwords, private API keys or the Supabase service-role key to this public repository.
+- The website frontend should use only the appropriate public client key.
+
+## ℹ️ Price and availability notice
+
+Prices shown on the website are indicative and may change. Product listings marked as catalogue entries are not a guarantee of physical stock. **Please contact the store to confirm the latest price, condition and availability before making a purchase.**
+
+## 📞 Contact
+
+**CM-iStore-Show**  
+Tanzania  
+WhatsApp: [+255 799 178 372](https://wa.me/255799178372)  
+Website: [https://cmistore.co.tz/](https://cmistore.co.tz/)
+
+---
+
+<p align="center">
+  <strong>CM-iStore-Show</strong><br>
+  Find your phone. Check the details. Talk to us.
+</p>
