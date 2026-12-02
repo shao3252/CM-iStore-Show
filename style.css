@@ -123,3 +123,8 @@ body.shared-product-view .product-specs .spec-lines{display:block}
 .product-share-button:hover{background:#fff;transform:translateY(-1px)}
 .product-share-button:focus-visible{outline:2px solid #b16d40;outline-offset:3px}
 body.shared-product-view .product-share-button{top:12px;right:12px;min-height:36px;padding:0 13px;font-size:11px}
+
+
+/* Share control is available only on the focused product detail page */
+.product-share-button{display:none}
+body.shared-product-view .product-share-button{display:inline-flex}
