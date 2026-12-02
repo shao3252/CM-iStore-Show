@@ -490,7 +490,7 @@ async function loadAnalyticsDashboard() {
   const monthStart = new Date(now.getTime() - 30 * 86400000).toISOString();
   const [activeResult, eventsResult] = await Promise.all([
     db.from("site_active_visitors").select("visitor_id").gte("last_seen", twoMinutesAgo),
-    db.from("site_analytics_events").select("event_type,product_id,created_at").gte("created_at", monthStart).order("created_at", {ascending:false}).limit(5000)
+    db.from("site_analytics_events").select("visitor_id,event_type,product_id,created_at").gte("created_at", monthStart).order("created_at", {ascending:false}).limit(5000)
   ]);
   if (activeResult.error || eventsResult.error) {
     [liveEl,todayEl,viewsEl,monthEl].forEach(el => el.textContent = "—");
