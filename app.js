@@ -104,9 +104,11 @@ function renderProducts() {
   const filtered = products.filter(product => {
     if (sharedProductId && String(product.id) !== String(sharedProductId)) return false;
     const text = [product.brand, product.model, product.description].join(" ").toLowerCase();
+    const hasNewBudget = product.price_new_min != null && product.price_new_max != null;
+    const hasUsedBudget = product.price_used_min != null && product.price_used_max != null;
     const conditionMatch = activeCondition === "All" ||
-      activeCondition === "New" && (product.condition === "new" || product.condition === "both") ||
-      activeCondition === "Used" && (product.condition === "used" || product.condition === "both");
+      activeCondition === "New" && hasNewBudget ||
+      activeCondition === "Used" && hasUsedBudget;
     return text.includes(query) && conditionMatch && (brand === "All" || product.brand === brand);
   });
   document.getElementById("productCount").textContent = products.length;
@@ -317,6 +319,17 @@ document.getElementById("productForm").addEventListener("submit", async event =>
   const usedMin = document.getElementById("pUsedMin").value, usedMax = document.getElementById("pUsedMax").value;
   const condition = document.getElementById("pCondition").value;
   const stock = document.getElementById("pStock").value;
+  const pairValid = (min, max) => (min === "" && max === "") || (min !== "" && max !== "" && Number(min) <= Number(max));
+  if (!pairValid(newMin, newMax) || !pairValid(usedMin, usedMax)) {
+    alert(language === "sw" ? "Jaza bei ya chini na ya juu kwa kila kundi, na bei ya chini isiwe kubwa kuliko ya juu." : "Enter both minimum and maximum for each range; minimum cannot exceed maximum.");
+    submit.disabled = false;
+    return;
+  }
+  if (newMin !== "" && usedMin !== "" && Number(newMin) <= Number(usedMin)) {
+    alert(language === "sw" ? "Kwa kawaida bei ya simu mpya inapaswa kuwa juu kuliko bei ya used. Hakiki viwango hivyo." : "New phone budget should normally be higher than used. Please review the ranges.");
+    submit.disabled = false;
+    return;
+  }
   const product = {
     brand: document.getElementById("pBrand").value.trim(), model: document.getElementById("pModel").value.trim(), condition,
     price_new_min: newMin === "" ? null : Number(newMin), price_new_max: newMax === "" ? null : Number(newMax),
