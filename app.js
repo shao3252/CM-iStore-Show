@@ -8,14 +8,14 @@ const translations = {
     announcement:"DUKA LA SIMU ZA KISASA ✦ TANZANIA",brandSub:"DUKA LA SIMU",navShop:"Simu zetu",navWhy:"Kwa nini sisi",navContact:"Mawasiliano",whatsappUs:"Wasiliana nasi",
     heroEyebrow:"SIMU UNAYOITAKA INAANZIA HAPA",heroTitle:"Chagua simu<br>inayoendana <em>na wewe.</em>",heroText:"Gundua simu mbalimbali, linganisha bei za mpya na used, kisha wasiliana nasi moja kwa moja kabla ya kununua.",explore:"Tazama simu",talkTeam:"Ongea nasi",heroNote:"Huduma nzuri · Bei wazi · Tanzania",collection:"MKUSANYIKO WETU",artCaption:"TEKNOLOJIA INAYOKUVUTIA",artSub:"Chaguo bora. Bei zilizo wazi.",
     trust1:"Simu mpya na used",trust2:"Bei kwa TSh",trust3:"Huduma kupitia WhatsApp",trust4:"Msaada wa kuchagua simu",showroom:"DUKA LETU",catalogTitle:"Gundua <em>mkusanyiko.</em>",catalogText:"Tafuta chapa unayoipenda, angalia hali ya simu na uliza kuhusu upatikanaji.",phonesListed:"SIMU ZILIZOORODHESHWA",searchPlaceholder:"Tafuta chapa au model...",allPhones:"Simu zote",new:"Mpya",used:"Used",allBrands:"Chapa zote",noPhones:"Hakuna simu iliyopatikana",trySearch:"Jaribu kutafuta jina jingine au badili kichujio.",priceNote:"Bei zinazoonekana ni za kuanzia na ni makadirio ya soko; zinaweza kubadilika kulingana na storage, hali ya simu na upatikanaji. Thibitisha bei ya mwisho nasi kabla ya kununua.",
-    needHelp:"UNAHITAJI MSAADA?",contactTitle:"Tukusaidie kupata <em>simu yako.</em>",contactText:"Uliza kuhusu stock, bei za sasa, hali ya simu au model ambayo hujaiona kwenye orodha.",chatWhatsapp:"Tuandikie WhatsApp",rights:"Haki zote zimehifadhiwa.",storeManagement:"USIMAMIZI WA DUKA",adminAccess:"Ingia <em>msimamizi.</em>",adminIntro:"Ingia ili kusimamia orodha ya simu.",username:"Jina la mtumiaji",password:"Nenosiri",continue:"Endelea kwenye dashibodi →",forgot:"Umesahau nenosiri?",secureNote:"Ni akaunti zilizoidhinishwa pekee zinazoweza kusimamia bidhaa.",catalogManager:"Simamia <em>orodha ya simu.</em>",managerIntro:"Mabadiliko yanahifadhiwa Supabase.",brand:"Chapa ya simu",model:"Model ya simu",condition:"Hali ya simu",imageUrl:"Kiungo cha picha",newPrice:"Bei mpya (TSh)",usedPrice:"Bei used (TSh)",availability:"Upatikanaji",details:"Maelezo kamili ya simu",savePhone:"Hifadhi simu kwenye duka +",addPhoneTitle:"Ongeza simu",editingProduct:"Unahariri:",updatePhone:"Hifadhi mabadiliko",edit:"Hariri",updated:"Maelezo ya simu yamebadilishwa.",signOut:"Toka kwenye akaunti",
+    needHelp:"UNAHITAJI MSAADA?",contactTitle:"Tukusaidie kupata <em>simu yako.</em>",contactText:"Uliza kuhusu stock, bei za sasa, hali ya simu au model ambayo hujaiona kwenye orodha.",chatWhatsapp:"Tuandikie WhatsApp",rights:"Haki zote zimehifadhiwa.",storeManagement:"USIMAMIZI WA DUKA",adminAccess:"Ingia <em>msimamizi.</em>",adminIntro:"Ingia ili kusimamia orodha ya simu.",username:"Jina la mtumiaji",password:"Nenosiri",continue:"Endelea kwenye dashibodi →",forgot:"Umesahau nenosiri?",secureNote:"Ni akaunti zilizoidhinishwa pekee zinazoweza kusimamia bidhaa.",catalogManager:"Simamia <em>orodha ya simu.</em>",managerIntro:"Mabadiliko yanahifadhiwa Supabase.",brand:"Chapa ya simu",model:"Model ya simu",condition:"Hali ya simu",imageUrl:"Kiungo cha picha",newPrice:"Bajeti ya simu mpya (TSh)",usedPrice:"Bajeti ya simu used (TSh)",availability:"Upatikanaji",details:"Maelezo kamili ya simu",savePhone:"Hifadhi simu kwenye duka +",addPhoneTitle:"Ongeza simu",editingProduct:"Unahariri:",updatePhone:"Hifadhi mabadiliko",edit:"Hariri",updated:"Maelezo ya simu yamebadilishwa.",signOut:"Toka kwenye akaunti",
     askWhatsapp:"Uliza WhatsApp ↗",contact:"Wasiliana WhatsApp",viewPhone:"Tazama taarifa",newPriceShort:"Bei ya kuanzia · Mpya",usedPriceShort:"Bei ya kuanzia · Used",notListed:"Haijawekwa",inStock:"Ipo",outStock:"Imeisha",catalogueOnly:"Katalogi",catalogueStatus:"Katalogi (stock haijathibitishwa)",hiddenStatus:"Ficha bidhaa",newUsed:"Mpya na Used",specAsk:"Tazama maelezo ya simu",noImageYet:"Picha itaongezwa",deleteConfirm:"Una uhakika unataka kuondoa simu hii?",deleteFailed:"Imeshindikana kufuta. Jaribu tena.",loading:"Inapakia orodha ya simu…",loadFailed:"Orodha haijafunguka. Onyesha upya ukurasa au wasiliana nasi.",notFound:"Jina la mtumiaji au nenosiri si sahihi.",noAdmin:"Akaunti hii haina ruhusa ya msimamizi.",signingIn:"Inaingia…",passwordResetSent:"Maelekezo ya kubadili nenosiri yametumwa kwenye barua pepe ya msimamizi.",passwordResetFailed:"Imeshindikana kutuma barua pepe ya kurejesha nenosiri.",saved:"Simu imehifadhiwa.",saveFailed:"Imeshindikana kuhifadhi simu: ",delete:"Futa",noProducts:"Bado hakuna simu zilizoongezwa.",resetTitle:"Weka <em>nenosiri jipya.</em>",resetIntro:"Chagua nenosiri jipya la akaunti yako ya msimamizi.",newPassword:"Nenosiri jipya",confirmPassword:"Rudia nenosiri jipya",savePassword:"Hifadhi nenosiri jipya",resetHint:"Baada ya kuhifadhi, utaombwa kuingia tena.",passwordMismatch:"Nenosiri ulizoandika hazifanani.",passwordShort:"Nenosiri liwe na angalau herufi 8.",passwordUpdated:"Nenosiri limebadilishwa. Ingia tena kwa nenosiri lako jipya.",passwordUpdateFailed:"Imeshindikana kubadili nenosiri. Kiungo kinaweza kuwa kimeisha muda wake. Omba kiungo kipya."
   },
   en: {
     announcement:"PREMIUM SMARTPHONE SHOWROOM ✦ TANZANIA",brandSub:"PHONE SHOWROOM",navShop:"Shop phones",navWhy:"Why choose us",navContact:"Contact",whatsappUs:"WhatsApp us",
     heroEyebrow:"YOUR NEXT PHONE STARTS HERE",heroTitle:"Find the phone<br>that <em>fits your life.</em>",heroText:"Explore smartphones, compare new and used prices, then contact us directly before you buy.",explore:"Explore phones",talkTeam:"Talk to our team",heroNote:"Great service · Clear prices · Tanzania",collection:"OUR COLLECTION",artCaption:"TECHNOLOGY THAT INSPIRES",artSub:"Great choices. Clear prices.",
     trust1:"New and used phones",trust2:"Prices in TSh",trust3:"Direct WhatsApp support",trust4:"Help choosing your phone",showroom:"THE SHOWROOM",catalogTitle:"Explore the <em>collection.</em>",catalogText:"Find your preferred brand, check phone condition and ask about availability.",phonesListed:"PHONES LISTED",searchPlaceholder:"Search brand or model...",allPhones:"All phones",new:"New",used:"Used",allBrands:"All brands",noPhones:"No phones found",trySearch:"Try another search or choose a different filter.",priceNote:"Displayed prices are indicative starting prices and may vary by storage, condition and availability. Please confirm the final price with us before buying.",
-    needHelp:"NEED A HAND?",contactTitle:"Let’s find your <em>next phone.</em>",contactText:"Ask about stock, current prices, condition or a model you cannot find in the list.",chatWhatsapp:"Chat on WhatsApp",rights:"All rights reserved.",storeManagement:"STORE MANAGEMENT",adminAccess:"Admin <em>access.</em>",adminIntro:"Sign in to manage the phone catalogue.",username:"Username",password:"Password",continue:"Continue to dashboard →",forgot:"Forgot password?",secureNote:"Only approved accounts can manage products.",catalogManager:"Manage the <em>phone catalogue.</em>",managerIntro:"Changes are saved to Supabase.",brand:"Phone brand",model:"Phone model",condition:"Phone condition",imageUrl:"Image URL",newPrice:"New price (TSh)",usedPrice:"Used price (TSh)",availability:"Availability",details:"Full phone specifications",savePhone:"Save phone to showroom +",addPhoneTitle:"Add a phone",editingProduct:"Editing:",updatePhone:"Save changes",edit:"Edit",updated:"Phone details updated.",signOut:"Sign out",
+    needHelp:"NEED A HAND?",contactTitle:"Let’s find your <em>next phone.</em>",contactText:"Ask about stock, current prices, condition or a model you cannot find in the list.",chatWhatsapp:"Chat on WhatsApp",rights:"All rights reserved.",storeManagement:"STORE MANAGEMENT",adminAccess:"Admin <em>access.</em>",adminIntro:"Sign in to manage the phone catalogue.",username:"Username",password:"Password",continue:"Continue to dashboard →",forgot:"Forgot password?",secureNote:"Only approved accounts can manage products.",catalogManager:"Manage the <em>phone catalogue.</em>",managerIntro:"Changes are saved to Supabase.",brand:"Phone brand",model:"Phone model",condition:"Phone condition",imageUrl:"Image URL",newPrice:"New phone budget range (TSh)",usedPrice:"Used phone budget range (TSh)",availability:"Availability",details:"Full phone specifications",savePhone:"Save phone to showroom +",addPhoneTitle:"Add a phone",editingProduct:"Editing:",updatePhone:"Save changes",edit:"Edit",updated:"Phone details updated.",signOut:"Sign out",
     askWhatsapp:"Ask on WhatsApp ↗",contact:"Contact on WhatsApp",viewPhone:"View details",newPriceShort:"Starting price · New",usedPriceShort:"Starting price · Used",notListed:"Not listed",inStock:"In stock",outStock:"Out of stock",catalogueOnly:"Catalogue",catalogueStatus:"Catalogue (stock not confirmed)",hiddenStatus:"Hide product",newUsed:"New & Used",specAsk:"View phone details",noImageYet:"Photo will be added",deleteConfirm:"Are you sure you want to remove this phone?",deleteFailed:"Delete failed. Please try again.",loading:"Loading showroom catalogue…",loadFailed:"Could not load the catalogue. Refresh or contact the store.",notFound:"Username or password is incorrect.",noAdmin:"This account does not have store administrator access.",signingIn:"Signing in…",passwordResetSent:"Password reset instructions have been sent to the admin email.",passwordResetFailed:"Could not send the recovery email. Try again later.",saved:"Phone saved.",saveFailed:"Could not save phone: ",delete:"Delete",noProducts:"No phones have been added yet.",resetTitle:"Set a <em>new password.</em>",resetIntro:"Choose a new password for your store administrator account.",newPassword:"New password",confirmPassword:"Confirm new password",savePassword:"Save new password",resetHint:"After saving, you will be asked to sign in again.",passwordMismatch:"The passwords do not match.",passwordShort:"Password must be at least 8 characters.",passwordUpdated:"Password changed. Sign in again with your new password.",passwordUpdateFailed:"Could not change password. The link may have expired. Request a new link."
   }
 };
@@ -52,6 +52,10 @@ document.getElementById("languageSelect").addEventListener("change", event => {
 function money(value) {
   return value === null || value === undefined || value === "" ? null :
     new Intl.NumberFormat(language === "sw" ? "sw-TZ" : "en-TZ", { maximumFractionDigits: 0 }).format(Number(value));
+}
+function moneyRange(min, max) {
+  if (min === null || min === undefined || min === "" || max === null || max === undefined || max === "") return null;
+  return "TSh " + money(min) + " – " + money(max);
 }
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -107,7 +111,7 @@ function renderProducts() {
   });
   document.getElementById("productCount").textContent = products.length;
   productGrid.innerHTML = filtered.map(product => {
-    const newPrice = money(product.price_new), usedPrice = money(product.price_used);
+    const newPrice = moneyRange(product.price_new_min, product.price_new_max), usedPrice = moneyRange(product.price_used_min, product.price_used_max);
     const imageUrl = product.image_url;
     const placeholder = '<div class="image-placeholder"><span>CM</span><small>' + t("noImageYet") + '</small></div>';
     const image = imageUrl
@@ -116,8 +120,9 @@ function renderProducts() {
     return '<article class="product-card"><div class="product-media"><a class="product-image product-open-link" href="' + productUrl(product) + '" aria-label="' + escapeHTML(t("viewPhone") + " " + product.brand + " " + product.model) + '">' + image + '</a><button class="product-share-button" type="button" data-share-product="' + escapeHTML(String(product.id)) + '" aria-label="' + (language === "sw" ? "Shiriki bidhaa hii" : "Share this product") + '"><span aria-hidden="true">↗</span><span>' + (language === "sw" ? "Shiriki" : "Share") + '</span></button></div>' +
       '<div class="product-info"><div class="product-heading"><h3><a class="product-title-link" href="' + productUrl(product) + '">' + escapeHTML(product.model) + '</a></h3><span class="product-brand">' + escapeHTML(product.brand) + '</span></div>' +
       '<details class="product-specs" ' + (sharedProductId ? "open" : "") + '><summary><span>' + t("specAsk") + '</span></summary><div class="spec-lines">' + formatProductSpecs(product.description) + '</div></details>' +
-      '<div class="price-list"><div class="price-row"><span>' + t("newPriceShort") + '</span><strong class="' + (newPrice ? "" : "missing") + '">' + (newPrice ? "TSh " + newPrice : t("notListed")) + '</strong></div>' +
-      '<div class="price-row"><span>' + t("usedPriceShort") + '</span><strong class="' + (usedPrice ? "" : "missing") + '">' + (usedPrice ? "TSh " + usedPrice : t("notListed")) + '</strong></div>' +
+      '<div class="price-list">' +
+      (newPrice ? '<div class="price-row"><span>' + t("newPriceShort") + '</span><strong>' + newPrice + '</strong></div>' : "") +
+      (usedPrice ? '<div class="price-row"><span>' + t("usedPriceShort") + '</span><strong>' + usedPrice + '</strong></div>' : "") +
       (sharedProductId ? '<div class="price-row product-stock-row"><span>' + (language === "sw" ? "Upatikanaji" : "Availability") + '</span><strong>' + escapeHTML(product.stock_status === "available" ? t("inStock") : product.stock_status === "out_of_stock" ? t("outStock") : t("catalogueStatus")) + '</strong></div>' : "") +
       '</div>' +
       '<div class="card-actions"><a class="button button-view" href="' + productUrl(product) + '">' + t("viewPhone") + '</a><a class="button" href="' + waLink(product) + '" target="_blank" rel="noopener">' + t("contact") + ' ↗</a></div></div></article>';
@@ -126,7 +131,7 @@ function renderProducts() {
 }
 async function loadProducts() {
   productGrid.innerHTML = '<p class="security-note">' + t("loading") + '</p>';
-  const { data, error } = await db.from("products").select("id,short_code,brand,model,condition,price_new,price_used,currency,stock_status,description,image_url").eq("is_active", true).neq("stock_status", "hidden").order("brand", { ascending: true }).order("model", { ascending: true });
+  const { data, error } = await db.from("products").select("id,short_code,brand,model,condition,price_new_min,price_new_max,price_used_min,price_used_max,currency,stock_status,description,image_url").eq("is_active", true).neq("stock_status", "hidden").order("brand", { ascending: true }).order("model", { ascending: true });
   if (error) {
     productGrid.innerHTML = '<p class="security-note">' + t("loadFailed") + '</p>';
     console.error("Catalogue load failed:", error.message);
@@ -159,9 +164,9 @@ async function shareProduct(productId) {
   const url = new URL(productUrl(product), window.location.origin).href;
   const title = product.brand + " " + product.model + " | CM-iStore";
   const priceParts = [];
-  const newPrice = money(product.price_new), usedPrice = money(product.price_used);
-  if (newPrice) priceParts.push((language === "sw" ? "Mpya" : "New") + ": TSh " + newPrice);
-  if (usedPrice) priceParts.push("Used: TSh " + usedPrice);
+  const newPrice = moneyRange(product.price_new_min, product.price_new_max), usedPrice = moneyRange(product.price_used_min, product.price_used_max);
+  if (newPrice) priceParts.push((language === "sw" ? "Mpya" : "New") + ": " + newPrice);
+  if (usedPrice) priceParts.push("Used: " + usedPrice);
   const text = [title, ...priceParts, language === "sw" ? "Tazama taarifa za simu hapa:" : "View phone details here:"].join("\n");
   if (navigator.share) {
     try { await navigator.share({ title, text, url }); }
@@ -204,13 +209,13 @@ function showLoginError(message) {
 async function loadAdminProducts() {
   const list = document.getElementById("adminList");
   list.innerHTML = '<p class="security-note">' + t("loading") + '</p>';
-  const { data, error } = await db.from("products").select("id,brand,model,condition,price_new,price_used,stock_status,description,image_url").order("created_at", { ascending: false });
+  const { data, error } = await db.from("products").select("id,brand,model,condition,price_new,price_used,price_new_min,price_new_max,price_used_min,price_used_max,stock_status,description,image_url").order("created_at", { ascending: false });
   if (error) { list.innerHTML = '<p class="form-error">' + t("loadFailed") + '</p>'; console.error(error); return; }
   list.innerHTML = (data || []).map(item => {
     const thumb = item.image_url
       ? '<img src="' + escapeHTML(item.image_url) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
       : '<span>' + escapeHTML(String(item.brand || "CM").slice(0,2).toUpperCase()) + '</span>';
-    const priceLine = 'New: ' + (money(item.price_new) || t("notListed")) + ' · Used: ' + (money(item.price_used) || t("notListed"));
+    const priceLine = 'New: ' + (moneyRange(item.price_new_min, item.price_new_max) || t("notListed")) + ' · Used: ' + (moneyRange(item.price_used_min, item.price_used_max) || t("notListed"));
     return '<div class="admin-row"><div class="admin-product"><div class="admin-thumb">' + thumb + '</div><div class="admin-product-copy"><b>' + escapeHTML(item.brand) + ' ' + escapeHTML(item.model) + '</b><small>' + escapeHTML(item.condition) + ' · ' + escapeHTML(item.stock_status) + '</small><small>' + escapeHTML(priceLine) + '</small></div></div><span class="admin-actions"><button class="edit-product" data-edit="' + escapeHTML(item.id) + '" type="button">' + t("edit") + '</button><button class="delete-product" data-delete="' + escapeHTML(item.id) + '" type="button">' + t("delete") + '</button></span></div>';
   }).join("") || '<p class="security-note">' + t("noProducts") + '</p>';
   list.querySelectorAll("[data-edit]").forEach(button => button.addEventListener("click", () => {
@@ -221,8 +226,10 @@ async function loadAdminProducts() {
     document.getElementById("pModel").value = item.model || "";
     document.getElementById("pCondition").value = item.condition || "new";
     document.getElementById("pImage").value = item.image_url || "";
-    document.getElementById("pNew").value = item.price_new ?? "";
-    document.getElementById("pUsed").value = item.price_used ?? "";
+    document.getElementById("pNewMin").value = item.price_new_min ?? "";
+    document.getElementById("pNewMax").value = item.price_new_max ?? "";
+    document.getElementById("pUsedMin").value = item.price_used_min ?? "";
+    document.getElementById("pUsedMax").value = item.price_used_max ?? "";
 
     document.getElementById("pStock").value = item.stock_status || "catalogue";
     document.getElementById("pDetails").value = item.description || "";
@@ -306,12 +313,14 @@ document.getElementById("forgotPassword").addEventListener("click", async () => 
 document.getElementById("productForm").addEventListener("submit", async event => {
   event.preventDefault();
   const submit = event.currentTarget.querySelector('button[type="submit"]'); submit.disabled = true;
-  const newPrice = document.getElementById("pNew").value, usedPrice = document.getElementById("pUsed").value;
+  const newMin = document.getElementById("pNewMin").value, newMax = document.getElementById("pNewMax").value;
+  const usedMin = document.getElementById("pUsedMin").value, usedMax = document.getElementById("pUsedMax").value;
   const condition = document.getElementById("pCondition").value;
   const stock = document.getElementById("pStock").value;
   const product = {
     brand: document.getElementById("pBrand").value.trim(), model: document.getElementById("pModel").value.trim(), condition,
-    price_new: newPrice === "" ? null : Number(newPrice), price_used: usedPrice === "" ? null : Number(usedPrice),
+    price_new_min: newMin === "" ? null : Number(newMin), price_new_max: newMax === "" ? null : Number(newMax),
+    price_used_min: usedMin === "" ? null : Number(usedMin), price_used_max: usedMax === "" ? null : Number(usedMax),
     stock_status: stock, description: document.getElementById("pDetails").value.trim(),
     image_url: document.getElementById("pImage").value.trim() || null, is_active: true
   };
