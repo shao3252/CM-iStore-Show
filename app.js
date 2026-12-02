@@ -57,6 +57,14 @@ function moneyRange(min, max) {
   if (min === null || min === undefined || min === "" || max === null || max === undefined || max === "") return null;
   return "TSh " + money(min) + " – " + money(max);
 }
+function displayBudget(min, max, previousValue) {
+  const range = moneyRange(min, max);
+  if (range) return { value: range, previous: false };
+  if (previousValue !== null && previousValue !== undefined && previousValue !== "") {
+    return { value: "TSh " + money(previousValue), previous: true };
+  }
+  return null;
+}
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -104,8 +112,8 @@ function renderProducts() {
   const filtered = products.filter(product => {
     if (sharedProductId && String(product.id) !== String(sharedProductId)) return false;
     const text = [product.brand, product.model, product.description].join(" ").toLowerCase();
-    const hasNewBudget = product.price_new_min != null && product.price_new_max != null;
-    const hasUsedBudget = product.price_used_min != null && product.price_used_max != null;
+    const hasNewBudget = (product.price_new_min != null && product.price_new_max != null) || product.price_new != null;
+    const hasUsedBudget = (product.price_used_min != null && product.price_used_max != null) || product.price_used != null;
     const conditionMatch = activeCondition === "All" ||
       activeCondition === "New" && hasNewBudget ||
       activeCondition === "Used" && hasUsedBudget;
@@ -113,7 +121,7 @@ function renderProducts() {
   });
   document.getElementById("productCount").textContent = products.length;
   productGrid.innerHTML = filtered.map(product => {
-    const newPrice = moneyRange(product.price_new_min, product.price_new_max), usedPrice = moneyRange(product.price_used_min, product.price_used_max);
+    const newPrice = displayBudget(product.price_new_min, product.price_new_max, product.price_new), usedPrice = displayBudget(product.price_used_min, product.price_used_max, product.price_used);
     const imageUrl = product.image_url;
     const placeholder = '<div class="image-placeholder"><span>CM</span><small>' + t("noImageYet") + '</small></div>';
     const image = imageUrl
@@ -123,8 +131,8 @@ function renderProducts() {
       '<div class="product-info"><div class="product-heading"><h3><a class="product-title-link" href="' + productUrl(product) + '">' + escapeHTML(product.model) + '</a></h3><span class="product-brand">' + escapeHTML(product.brand) + '</span></div>' +
       '<details class="product-specs" ' + (sharedProductId ? "open" : "") + '><summary><span>' + t("specAsk") + '</span></summary><div class="spec-lines">' + formatProductSpecs(product.description) + '</div></details>' +
       '<div class="price-list">' +
-      (newPrice ? '<div class="price-row"><span>' + t("newPriceShort") + '</span><strong>' + newPrice + '</strong></div>' : "") +
-      (usedPrice ? '<div class="price-row"><span>' + t("usedPriceShort") + '</span><strong>' + usedPrice + '</strong></div>' : "") +
+      (newPrice ? '<div class="price-row"><span>' + (newPrice.previous ? (language === "sw" ? "Bei ya awali · Mpya" : "Previous price · New") : t("newPriceShort")) + '</span><strong>' + newPrice.value + '</strong></div>' : "") +
+      (usedPrice ? '<div class="price-row"><span>' + (usedPrice.previous ? (language === "sw" ? "Bei ya awali · Used" : "Previous price · Used") : t("usedPriceShort")) + '</span><strong>' + usedPrice.value + '</strong></div>' : "") +
       (sharedProductId ? '<div class="price-row product-stock-row"><span>' + (language === "sw" ? "Upatikanaji" : "Availability") + '</span><strong>' + escapeHTML(product.stock_status === "available" ? t("inStock") : product.stock_status === "out_of_stock" ? t("outStock") : t("catalogueStatus")) + '</strong></div>' : "") +
       '</div>' +
       '<div class="card-actions"><a class="button button-view" href="' + productUrl(product) + '">' + t("viewPhone") + '</a><a class="button" href="' + waLink(product) + '" target="_blank" rel="noopener">' + t("contact") + ' ↗</a></div></div></article>';
@@ -133,7 +141,7 @@ function renderProducts() {
 }
 async function loadProducts() {
   productGrid.innerHTML = '<p class="security-note">' + t("loading") + '</p>';
-  const { data, error } = await db.from("products").select("id,short_code,brand,model,condition,price_new_min,price_new_max,price_used_min,price_used_max,currency,stock_status,description,image_url").eq("is_active", true).neq("stock_status", "hidden").order("brand", { ascending: true }).order("model", { ascending: true });
+  const { data, error } = await db.from("products").select("id,short_code,brand,model,condition,price_new,price_used,price_new_min,price_new_max,price_used_min,price_used_max,currency,stock_status,description,image_url").eq("is_active", true).neq("stock_status", "hidden").order("brand", { ascending: true }).order("model", { ascending: true });
   if (error) {
     productGrid.innerHTML = '<p class="security-note">' + t("loadFailed") + '</p>';
     console.error("Catalogue load failed:", error.message);
@@ -217,7 +225,9 @@ async function loadAdminProducts() {
     const thumb = item.image_url
       ? '<img src="' + escapeHTML(item.image_url) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
       : '<span>' + escapeHTML(String(item.brand || "CM").slice(0,2).toUpperCase()) + '</span>';
-    const priceLine = 'New: ' + (moneyRange(item.price_new_min, item.price_new_max) || t("notListed")) + ' · Used: ' + (moneyRange(item.price_used_min, item.price_used_max) || t("notListed"));
+    const adminNewPrice = displayBudget(item.price_new_min, item.price_new_max, item.price_new);
+    const adminUsedPrice = displayBudget(item.price_used_min, item.price_used_max, item.price_used);
+    const priceLine = 'New: ' + (adminNewPrice ? adminNewPrice.value : t("notListed")) + ' · Used: ' + (adminUsedPrice ? adminUsedPrice.value : t("notListed"));
     return '<div class="admin-row"><div class="admin-product"><div class="admin-thumb">' + thumb + '</div><div class="admin-product-copy"><b>' + escapeHTML(item.brand) + ' ' + escapeHTML(item.model) + '</b><small>' + escapeHTML(item.condition) + ' · ' + escapeHTML(item.stock_status) + '</small><small>' + escapeHTML(priceLine) + '</small></div></div><span class="admin-actions"><button class="edit-product" data-edit="' + escapeHTML(item.id) + '" type="button">' + t("edit") + '</button><button class="delete-product" data-delete="' + escapeHTML(item.id) + '" type="button">' + t("delete") + '</button></span></div>';
   }).join("") || '<p class="security-note">' + t("noProducts") + '</p>';
   list.querySelectorAll("[data-edit]").forEach(button => button.addEventListener("click", () => {
