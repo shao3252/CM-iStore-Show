@@ -154,6 +154,7 @@ async function loadProducts() {
   }
   if (sharedProductId || requestedProductCode) {
     document.body.classList.add("shared-product-view");
+    if (sharedProductId && products.some(item => String(item.id) === String(sharedProductId))) trackSiteEvent("product_view", sharedProductId);
     const sharedProduct = products.find(item => String(item.id) === String(sharedProductId));
     const catalog = document.getElementById("catalog");
     let back = document.getElementById("productBackLink");
@@ -286,7 +287,7 @@ function resetProductEditor() {
   document.getElementById("cancelEditButton").classList.add("hidden");
   updateAdminImagePreview();
 }
-async function openAdminDashboard() { openModal("dashboardModal"); await loadAdminProducts(); }
+async function openAdminDashboard() { openModal("dashboardModal"); await Promise.all([loadAdminProducts(), loadAnalyticsDashboard()]); }
 document.getElementById("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
   const submit = event.currentTarget.querySelector('button[type="submit"]');
@@ -431,5 +432,81 @@ resetForm.addEventListener("submit", async event => {
   }
 });
 
+
+const ANALYTICS_ENDPOINT = SUPABASE_URL + "/functions/v1/site-analytics";
+function getVisitorId() {
+  let id = sessionStorage.getItem("cmistore-visitor-id");
+  if (!id) {
+    id = crypto.randomUUID ? crypto.randomUUID() : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, ch => {
+      const n = Math.random() * 16 | 0; return (ch === "x" ? n : (n & 3 | 8)).toString(16);
+    });
+    sessionStorage.setItem("cmistore-visitor-id", id);
+  }
+  return id;
+}
+async function trackSiteEvent(eventType, productId = null) {
+  try {
+    await fetch(ANALYTICS_ENDPOINT, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        visitor_id: getVisitorId(), event_type: eventType,
+        page_path: window.location.pathname + window.location.hash,
+        product_id: productId
+      }), keepalive: true
+    });
+  } catch (error) { console.debug("Site analytics unavailable:", error); }
+}
+function startSiteAnalytics() {
+  if (adminRequested || isStoreAdminPath || new URLSearchParams(location.search).has("reset")) return;
+  trackSiteEvent("page_view");
+  window.setInterval(() => {
+    if (document.visibilityState === "visible") trackSiteEvent("heartbeat");
+  }, 30000);
+}
+async function loadAnalyticsDashboard() {
+  const liveEl = document.getElementById("analyticsLive");
+  const todayEl = document.getElementById("analyticsToday");
+  const viewsEl = document.getElementById("analyticsViews");
+  const monthEl = document.getElementById("analyticsMonth");
+  const popularEl = document.getElementById("analyticsPopular");
+  const updatedEl = document.getElementById("analyticsUpdated");
+  if (!liveEl) return;
+  [liveEl,todayEl,viewsEl,monthEl].forEach(el => el.textContent = "…");
+  popularEl.textContent = "Inapakia…";
+  const now = new Date();
+  const twoMinutesAgo = new Date(now.getTime() - 2 * 60 * 1000).toISOString();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString();
+  const monthStart = new Date(now.getTime() - 30 * 86400000).toISOString();
+  const [activeResult, eventsResult] = await Promise.all([
+    db.from("site_active_visitors").select("visitor_id").gte("last_seen", twoMinutesAgo),
+    db.from("site_analytics_events").select("event_type,product_id,created_at").gte("created_at", monthStart).order("created_at", {ascending:false}).limit(5000)
+  ]);
+  if (activeResult.error || eventsResult.error) {
+    [liveEl,todayEl,viewsEl,monthEl].forEach(el => el.textContent = "—");
+    popularEl.textContent = "Imeshindikana kupakia takwimu. Hakiki ruhusa za admin.";
+    console.error("Analytics load failed:", activeResult.error || eventsResult.error);
+    return;
+  }
+  const events = eventsResult.data || [];
+  const todayEvents = events.filter(item => item.created_at >= todayStart);
+  liveEl.textContent = new Set((activeResult.data || []).map(item => item.visitor_id)).size;
+  todayEl.textContent = new Set(todayEvents.map(item => item.visitor_id)).size;
+  viewsEl.textContent = todayEvents.filter(item => item.event_type === "page_view").length;
+  monthEl.textContent = new Set(events.map(item => item.visitor_id)).size;
+  const counts = {};
+  events.filter(item => item.event_type === "product_view" && item.product_id).forEach(item => {
+    counts[item.product_id] = (counts[item.product_id] || 0) + 1;
+  });
+  const top = Object.entries(counts).sort((x,y) => y[1]-x[1]).slice(0,5);
+  const { data: phoneRows } = top.length ? await db.from("products").select("id,brand,model").in("id", top.map(row => row[0])) : {data:[]};
+  const phoneMap = new Map((phoneRows || []).map(phone => [phone.id, phone]));
+  popularEl.innerHTML = top.length ? top.map(([id,count],index) => {
+    const phone = phoneMap.get(id);
+    return '<div class="analytics-popular-row"><span>'+(index+1)+'. '+escapeHTML(phone ? phone.brand+" "+phone.model : "Simu iliyoondolewa")+'</span><b>'+count+'</b></div>';
+  }).join("") : "Bado hakuna simu zilizotazamwa kupitia link zake.";
+  updatedEl.textContent = "Imesasishwa: " + now.toLocaleTimeString("sw-TZ", {hour:"2-digit",minute:"2-digit"});
+}
+
 applyLanguage();
+startSiteAnalytics();
 loadProducts();
