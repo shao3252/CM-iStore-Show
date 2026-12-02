@@ -106,7 +106,7 @@ function renderProducts() {
     const image = imageUrl
       ? '<img src="' + escapeHTML(imageUrl) + '" alt="' + escapeHTML(product.brand + " " + product.model) + '" loading="lazy" decoding="async" onerror="this.style.display=\'none\';this.nextElementSibling.classList.remove(\'hidden\')"><div class="image-placeholder hidden"><span>' + escapeHTML(String(product.brand || "CM").slice(0,2).toUpperCase()) + '</span><small>' + t("noImageYet") + '</small></div>'
       : placeholder;
-    return '<article class="product-card"><a class="product-image product-open-link" href="/?product=' + encodeURIComponent(String(product.id)) + '" aria-label="' + escapeHTML(t("viewPhone") + " " + product.brand + " " + product.model) + '">' + image + '</a>' +
+    return '<article class="product-card"><div class="product-media"><a class="product-image product-open-link" href="/?product=' + encodeURIComponent(String(product.id)) + '" aria-label="' + escapeHTML(t("viewPhone") + " " + product.brand + " " + product.model) + '">' + image + '</a><button class="product-share-button" type="button" data-share-product="' + escapeHTML(String(product.id)) + '" aria-label="' + (language === "sw" ? "Shiriki bidhaa hii" : "Share this product") + '"><span aria-hidden="true">↗</span><span>' + (language === "sw" ? "Shiriki" : "Share") + '</span></button></div>' +
       '<div class="product-info"><div class="product-heading"><h3><a class="product-title-link" href="/?product=' + encodeURIComponent(String(product.id)) + '">' + escapeHTML(product.model) + '</a></h3><span class="product-brand">' + escapeHTML(product.brand) + '</span></div>' +
       '<details class="product-specs" ' + (sharedProductId ? "open" : "") + '><summary><span>' + t("specAsk") + '</span></summary><div class="spec-lines">' + formatProductSpecs(product.description) + '</div></details>' +
       '<div class="price-list"><div class="price-row"><span>' + t("newPriceShort") + '</span><strong class="' + (newPrice ? "" : "missing") + '">' + (newPrice ? "TSh " + newPrice : t("notListed")) + '</strong></div>' +
@@ -142,6 +142,35 @@ async function loadProducts() {
 }
 function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
 function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+async function shareProduct(productId) {
+  const product = products.find(item => String(item.id) === String(productId));
+  if (!product) return;
+  const url = new URL("/?product=" + encodeURIComponent(String(product.id)), window.location.origin).href;
+  const title = product.brand + " " + product.model + " | CM-iStore";
+  const priceParts = [];
+  const newPrice = money(product.price_new), usedPrice = money(product.price_used);
+  if (newPrice) priceParts.push((language === "sw" ? "Mpya" : "New") + ": TSh " + newPrice);
+  if (usedPrice) priceParts.push("Used: TSh " + usedPrice);
+  const text = [title, ...priceParts, language === "sw" ? "Tazama taarifa za simu hapa:" : "View phone details here:"].join("\n");
+  if (navigator.share) {
+    try { await navigator.share({ title, text, url }); }
+    catch (error) { if (error && error.name !== "AbortError") console.error("Share failed:", error); }
+  } else {
+    try {
+      await navigator.clipboard.writeText(url);
+      alert(language === "sw" ? "Kiungo cha simu kimenakiliwa. Unaweza kukituma popote." : "Phone link copied. You can share it anywhere.");
+    } catch (error) {
+      window.prompt(language === "sw" ? "Nakili kiungo hiki:" : "Copy this link:", url);
+    }
+  }
+}
+productGrid.addEventListener("click", event => {
+  const button = event.target.closest("[data-share-product]");
+  if (!button) return;
+  event.preventDefault();
+  event.stopPropagation();
+  shareProduct(button.dataset.shareProduct);
+});
 searchInput.addEventListener("input", renderProducts);
 brandFilter.addEventListener("change", renderProducts);
 document.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => {
