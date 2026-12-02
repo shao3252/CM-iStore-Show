@@ -506,7 +506,7 @@ async function loadAnalyticsDashboard() {
     const days = Array.from({length:7}, (_,i) => { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (6-i)); return d; });
     const dayCounts = days.map(day => {
       const key = day.toLocaleDateString("en-CA");
-      const ids = new Set(events.filter(item => item.created_at.slice(0,10) === key).map(item => item.visitor_id));
+      const ids = new Set(events.filter(item => new Date(item.created_at).toLocaleDateString("en-CA") === key).map(item => item.visitor_id));
       return {label: day.toLocaleDateString("sw-TZ", {weekday:"short"}), count: ids.size};
     });
     const maxCount = Math.max(1, ...dayCounts.map(item => item.count));
