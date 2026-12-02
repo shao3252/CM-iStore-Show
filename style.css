@@ -75,3 +75,26 @@
 /* Product sharing action */
 .card-actions .button-share{background:#fffdf8;border-color:#d9c8b1;color:#285747}
 .card-actions .button-share:hover{background:#f1eadf;border-color:#c9ae8d}
+
+
+/* Focused view when a product is opened from a shared CM-iStore link */
+body.shared-product-view .announcement,
+body.shared-product-view .hero,
+body.shared-product-view .trust-strip,
+body.shared-product-view .contact-band,
+body.shared-product-view .site-footer,
+body.shared-product-view .desktop-nav,
+body.shared-product-view .catalog .section-heading,
+body.shared-product-view .catalog-tools,
+body.shared-product-view .price-note{display:none!important}
+body.shared-product-view .catalog{padding-top:34px;padding-bottom:56px;min-height:70vh}
+body.shared-product-view .product-grid{max-width:560px;margin:0 auto;grid-template-columns:minmax(0,1fr)}
+body.shared-product-view .product-card{width:100%;max-width:560px;margin:0 auto}
+body.shared-product-view .product-image{height:320px}
+body.shared-product-view .product-info{padding:22px}
+body.shared-product-view .product-heading h3{font-size:22px}
+body.shared-product-view .product-brand{font-size:11px}
+body.shared-product-view .price-row span{font-size:12px}
+body.shared-product-view .price-row strong{font-size:15px}
+body.shared-product-view .card-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){body.shared-product-view .product-image{height:260px}body.shared-product-view .product-info{padding:16px}}
