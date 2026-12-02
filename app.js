@@ -287,7 +287,15 @@ function resetProductEditor() {
   document.getElementById("cancelEditButton").classList.add("hidden");
   updateAdminImagePreview();
 }
-async function openAdminDashboard() { openModal("dashboardModal"); await Promise.all([loadAdminProducts(), loadAnalyticsDashboard()]); }
+let analyticsRefreshTimer = null;
+async function openAdminDashboard() {
+  openModal("dashboardModal");
+  await Promise.all([loadAdminProducts(), loadAnalyticsDashboard()]);
+  if (analyticsRefreshTimer) clearInterval(analyticsRefreshTimer);
+  analyticsRefreshTimer = window.setInterval(() => {
+    if (!document.getElementById("dashboardModal").classList.contains("hidden")) loadAnalyticsDashboard();
+  }, 30000);
+}
 document.getElementById("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
   const submit = event.currentTarget.querySelector('button[type="submit"]');
@@ -470,6 +478,7 @@ async function loadAnalyticsDashboard() {
   const monthEl = document.getElementById("analyticsMonth");
   const popularEl = document.getElementById("analyticsPopular");
   const updatedEl = document.getElementById("analyticsUpdated");
+  const trendEl = document.getElementById("analyticsTrend");
   if (!liveEl) return;
   [liveEl,todayEl,viewsEl,monthEl].forEach(el => el.textContent = "…");
   popularEl.textContent = "Inapakia…";
@@ -493,6 +502,16 @@ async function loadAnalyticsDashboard() {
   todayEl.textContent = new Set(todayEvents.map(item => item.visitor_id)).size;
   viewsEl.textContent = todayEvents.filter(item => item.event_type === "page_view").length;
   monthEl.textContent = new Set(events.map(item => item.visitor_id)).size;
+  if (trendEl) {
+    const days = Array.from({length:7}, (_,i) => { const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (6-i)); return d; });
+    const dayCounts = days.map(day => {
+      const key = day.toLocaleDateString("en-CA");
+      const ids = new Set(events.filter(item => item.created_at.slice(0,10) === key).map(item => item.visitor_id));
+      return {label: day.toLocaleDateString("sw-TZ", {weekday:"short"}), count: ids.size};
+    });
+    const maxCount = Math.max(1, ...dayCounts.map(item => item.count));
+    trendEl.innerHTML = dayCounts.map(item => '<div class="analytics-day"><span>'+item.label+'</span><div class="analytics-bar-track"><i style="width:'+Math.max(item.count ? 5 : 0, item.count/maxCount*100)+'%"></i></div><b>'+item.count+'</b></div>').join("");
+  }
   const counts = {};
   events.filter(item => item.event_type === "product_view" && item.product_id).forEach(item => {
     counts[item.product_id] = (counts[item.product_id] || 0) + 1;
