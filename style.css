@@ -136,3 +136,5 @@ body.shared-product-view .product-share-button{display:inline-flex}
 .price-range-field label span{font-size:12px;color:#756f64}
 .price-range-field input{width:100%;min-width:0}
 @media(max-width:520px){.price-range-field{gap:8px;padding:10px}}
+
+.price-admin-hint{margin:0;color:#746f65;font-size:12px;line-height:1.6}
