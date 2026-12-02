@@ -176,21 +176,19 @@ async function shareProduct(productId) {
   const url = productCode
     ? "https://cmistore.co.tz/?p=" + encodeURIComponent(productCode)
     : "https://cmistore.co.tz/?product=" + encodeURIComponent(String(product.id));
-  const title = product.brand + " " + product.model + " | CM-iStore";
-  const priceParts = [];
-  const newPrice = displayBudget(product.price_new_min, product.price_new_max, product.price_new), usedPrice = displayBudget(product.price_used_min, product.price_used_max, product.price_used);
-  if (newPrice) priceParts.push((language === "sw" ? "Mpya" : "New") + ": " + newPrice.value);
-  if (usedPrice) priceParts.push("Used: " + usedPrice.value);
-  const text = [title, ...priceParts, language === "sw" ? "Tazama taarifa za simu hapa:" : "View phone details here:"].join("\n");
+  const text = language === "sw"
+    ? "Hii simu ni nzuri sana!\nTazama hapa:"
+    : "This phone is really nice!\nView it here:";
+  const shareContent = text + "\n" + url;
   if (navigator.share) {
-    try { await navigator.share({ title, text, url }); }
+    try { await navigator.share({ text, url }); }
     catch (error) { if (error && error.name !== "AbortError") console.error("Share failed:", error); }
   } else {
     try {
-      await navigator.clipboard.writeText(url);
-      alert(language === "sw" ? "Kiungo cha simu kimenakiliwa. Unaweza kukituma popote." : "Phone link copied. You can share it anywhere.");
+      await navigator.clipboard.writeText(shareContent);
+      alert(language === "sw" ? "Ujumbe na kiungo vimenakiliwa. Unaweza kuvituma popote." : "Message and link copied. You can share them anywhere.");
     } catch (error) {
-      window.prompt(language === "sw" ? "Nakili kiungo hiki:" : "Copy this link:", url);
+      window.prompt(language === "sw" ? "Nakili ujumbe huu:" : "Copy this message:", shareContent);
     }
   }
 }
