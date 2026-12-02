@@ -23,6 +23,7 @@ let language = localStorage.getItem("cmistore-language") || "sw";
 let products = [];
 let activeCondition = "All";
 const sharedProductId = new URLSearchParams(window.location.search).get("product");
+document.body.classList.toggle("shared-product-view", Boolean(sharedProductId));
 const productGrid = document.getElementById("productGrid");
 const searchInput = document.getElementById("searchInput");
 const brandFilter = document.getElementById("brandFilter");
@@ -60,7 +61,7 @@ function waLink(product) {
   return "https://wa.me/" + BUSINESS_PHONE + "?text=" + message;
 }
 function productShareUrl(product) {
-  return "https://ztavhrndhlkuanfmmgxe.supabase.co/functions/v1/product-share?id=" + encodeURIComponent(String(product.id));
+  return "https://cmistore.co.tz/?product=" + encodeURIComponent(String(product.id));
 }
 async function shareProduct(product) {
   const url = productShareUrl(product);
@@ -158,6 +159,10 @@ async function loadProducts() {
     return;
   }
   products = data || [];
+  if (sharedProductId) {
+    const sharedProduct = products.find(item => String(item.id) === String(sharedProductId));
+    document.title = sharedProduct ? sharedProduct.brand + " " + sharedProduct.model + " | CM-iStore-Show" : "Simu haijapatikana | CM-iStore-Show";
+  }
   refreshBrands();
   renderProducts();
   if (sharedProductId) {
