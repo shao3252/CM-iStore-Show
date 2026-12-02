@@ -55,6 +55,7 @@ function money(value) {
 }
 function moneyRange(min, max) {
   if (min === null || min === undefined || min === "" || max === null || max === undefined || max === "") return null;
+  if (Number(min) === Number(max)) return "TSh " + money(min);
   return "TSh " + money(min) + " – " + money(max);
 }
 function displayBudget(min, max, previousValue) {
