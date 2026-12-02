@@ -174,9 +174,9 @@ async function shareProduct(productId) {
   const url = new URL(productUrl(product), window.location.origin).href;
   const title = product.brand + " " + product.model + " | CM-iStore";
   const priceParts = [];
-  const newPrice = moneyRange(product.price_new_min, product.price_new_max), usedPrice = moneyRange(product.price_used_min, product.price_used_max);
-  if (newPrice) priceParts.push((language === "sw" ? "Mpya" : "New") + ": " + newPrice);
-  if (usedPrice) priceParts.push("Used: " + usedPrice);
+  const newPrice = displayBudget(product.price_new_min, product.price_new_max, product.price_new), usedPrice = displayBudget(product.price_used_min, product.price_used_max, product.price_used);
+  if (newPrice) priceParts.push((language === "sw" ? "Mpya" : "New") + ": " + newPrice.value);
+  if (usedPrice) priceParts.push("Used: " + usedPrice.value);
   const text = [title, ...priceParts, language === "sw" ? "Tazama taarifa za simu hapa:" : "View phone details here:"].join("\n");
   if (navigator.share) {
     try { await navigator.share({ title, text, url }); }
