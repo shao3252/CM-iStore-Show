@@ -71,3 +71,7 @@
 .product-specs .spec-line-single{display:block}
 .product-specs .spec-empty{margin:0;padding:7px 0;color:#78847b;line-height:1.6}
 @media(max-width:520px){.product-specs .spec-line{grid-template-columns:minmax(72px,36%) 1fr;gap:7px;padding:5px 0}.product-specs summary{font-size:10px}}
+
+/* Product sharing action */
+.card-actions .button-share{background:#fffdf8;border-color:#d9c8b1;color:#285747}
+.card-actions .button-share:hover{background:#f1eadf;border-color:#c9ae8d}
