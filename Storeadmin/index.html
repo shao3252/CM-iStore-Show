@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#090d0c">
   <title>CM-iStore-Show | Admin Portal</title>
   <style>
-    :root{color-scheme:dark;--bg:#090d0c;--panel:#111916;--line:#26352e;--green:#a6d8a0;--gold:#d8b66a;--muted:#9aa79f;--white:#f3f6f2}
+    :root{color-scheme:dark;--bg:#090d0c;--line:#26352e;--gold:#d8b66a;--green:#a6d8a0;--muted:#9aa79f;--white:#f3f6f2}
     *{box-sizing:border-box}
     body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#183329 0%,#0c1511 42%,var(--bg) 78%);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--white)}
     main{width:min(100%,480px);padding:42px 34px 32px;text-align:center;background:linear-gradient(145deg,rgba(22,34,28,.97),rgba(12,18,15,.98));border:1px solid var(--line);border-radius:24px;box-shadow:0 28px 90px #0009}
@@ -16,11 +16,11 @@
     .intro{max-width:340px;margin:14px auto 25px;color:var(--muted);font-size:14px}
     .secure{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 25px;color:#b9c9bc;font-size:12px}
     .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #a6d8a088}
-    a{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:13px 18px;border:1px solid #d8b66a;border-radius:13px;background:linear-gradient(110deg,#d8b66a,#b9944c);color:#15170f;text-decoration:none;font-weight:800;transition:transform .2s,filter .2s}
+    a{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:13px 18px;border:1px solid var(--gold);border-radius:13px;background:linear-gradient(110deg,#d8b66a,#b9944c);color:#15170f;text-decoration:none;font-weight:800;transition:transform .2s,filter .2s}
     a:hover{transform:translateY(-2px);filter:brightness(1.08)}
     .arrow{font-size:18px}
     .note{margin:17px 0 0;color:#849188;font-size:12px}
-    footer{margin-top:28px;padding-top:18px;border-top:1px solid #26352e;color:#77857b;font-size:11px;letter-spacing:.4px}
+    footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);color:#77857b;font-size:11px;letter-spacing:.4px}
     @media(max-width:420px){main{padding:34px 22px 26px;border-radius:19px}}
     @media(prefers-reduced-motion:reduce){a{transition:none}}
   </style>
@@ -30,14 +30,11 @@
     <div class="mark" aria-hidden="true">CM</div>
     <p class="eyebrow">CONTROL CENTER</p>
     <h1>Karibu kwenye Admin Portal</h1>
-    <p class="intro">Usimamizi wa CM-iStore-Show. Endelea kwenye ukurasa wa kuingia ili kufungua eneo la usimamizi.</p>
+    <p class="intro">Usimamizi wa CM-iStore-Show. Ukurasa huu ni lango la kuingia kwenye eneo la usimamizi.</p>
     <div class="secure"><span class="dot" aria-hidden="true"></span> Eneo la usimamizi · Ufikiaji uliohifadhiwa</div>
     <a href="https://shao3252.github.io/CM-iStore-Show/?admin=1">Endelea kwenye Admin Login <span class="arrow" aria-hidden="true">→</span></a>
-    <p class="note">Unaelekezwa moja kwa moja baada ya muda mfupi.</p>
+    <p class="note">Bonyeza kitufe hapo juu ukiwa tayari kuingia.</p>
     <footer>CM-iSTORE-SHOW <span aria-hidden="true">·</span> ADMINISTRATION</footer>
   </main>
-  <script>
-    window.setTimeout(function(){ window.location.replace("https://shao3252.github.io/CM-iStore-Show/?admin=1"); }, 2600);
-  </script>
 </body>
 </html>
