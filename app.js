@@ -1,4 +1,4 @@
-const BUSINESS_PHONE = "255799178372";
+const BUSINESS_PHONE = "255760178372";
 const SUPABASE_URL = "https://ztavhrndhlkuanfmmgxe.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_sP4VyUqO0pj-EAW0s0fCnA_sQyPnyRL";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
