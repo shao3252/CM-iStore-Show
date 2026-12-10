@@ -6,7 +6,7 @@
 <p align="center">
   <a href="https://cmistore.co.tz/"><strong>🌐 Visit CM-iStore</strong></a>
   &nbsp; • &nbsp;
-  <a href="https://wa.me/255799178372"><strong>💬 WhatsApp</strong></a>
+  <a href="https://wa.me/255760178372"><strong>💬 WhatsApp</strong></a>
 </p>
 
 ---
@@ -87,7 +87,7 @@ Prices shown on the website are indicative and may change. Product listings mark
 
 **CM-iStore-Show**  
 Tanzania  
-WhatsApp: [+255 799 178 372](https://wa.me/255799178372)  
+WhatsApp: [+255 799 178 372](https://wa.me/255760178372)  
 Website: [https://cmistore.co.tz/](https://cmistore.co.tz/)
 
 ---
